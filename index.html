@@ -77,6 +77,10 @@
   .hb-copy-btn:hover { background:#ffe9e3; }
   .hb-copy-btn:active { filter:brightness(.97); }
   .hb-copy-btn .hb-sub { font-size:10px; font-weight:400; color:#8a8f99; }
+  /* 18万按钮：黑底白字（放在 .done 前，成功反馈的绿色仍可覆盖） */
+  .hb-copy-btn.dark { background:#1a1a1a; border-color:#1a1a1a; color:#fff; }
+  .hb-copy-btn.dark:hover { background:#333; border-color:#333; }
+  .hb-copy-btn.dark .hb-sub { color:#bbb; }
   .hb-copy-btn.done { background:#e8f7ec; border-color:#a9e0ba; color:#16a34a; }
   .hb-copy-btn.done .hb-sub { color:#16a34a; }
   .hb-span2 { grid-column:1 / -1; }
@@ -129,6 +133,7 @@
       <button class="hb-copy-btn" type="button">猫超福利<span class="hb-sub">点击复制 淘宝打开</span></button>
       <button class="hb-copy-btn" type="button">百补红包<span class="hb-sub">点击复制 淘宝打开</span></button>
       <button class="hb-copy-btn" type="button">视频红包<span class="hb-sub">点击复制 淘宝打开</span></button>
+      <button class="hb-copy-btn dark" type="button">18万<span class="hb-sub">点击复制 淘宝打开</span></button>
     </div>
   </div>
 
@@ -3587,7 +3592,8 @@ window.TBParse = (function(){
     '68￥ HU108 3aHI6e0Xpyw￥ https://m.tb.cn/h.jQ17RY1  猫超省钱购',
     '57￥ MF278 KXuX6e0XAN0￥ https://m.tb.cn/h.jQ1iRgu  天喵超市福利攻略',
     '38￥ CZ005 bahu6e02ZAN￥ https://m.tb.cn/h.jQ1ixqg  百亿补贴福利攻略',
-    '18 HU108 666:/₴3Z2b6VZMnkQ✔三快来淘宝领购物红包，最高8元！全直播间通用哦～ https://m.tb.cn/h.jkdYeLo'
+    '18 HU108 666:/₴3Z2b6VZMnkQ✔三快来淘宝领购物红包，最高8元！全直播间通用哦～ https://m.tb.cn/h.jkdYeLo',
+    '秒杀18w肥料 每天一次 /vRTo6iWdxhy// CZ8744'
   ];
   var hbBtns = document.querySelectorAll('.hb-copy-btn');
   for (var h = 0; h < hbBtns.length; h++){
