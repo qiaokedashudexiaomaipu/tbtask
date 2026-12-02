@@ -200,12 +200,6 @@
     </div>
   </div>
 
-  <div class="card" id="bb62Card">
-    <div class="label qr-label">百亿补贴 · 6万2次 · 与6万秒杀共用次数<span class="qr-label-note">不可指定</span></div>
-    <div class="qr-box" id="bb62QrBox"></div>
-    <div class="tip">固定入口码，与商品 ID 无关 · 手机淘宝「扫一扫」直接扫</div>
-    <div class="btn-row"><button class="btn" id="bb62OpenBtn" type="button">浏览器打开</button></div>
-  </div>
   </div><!-- /paneBb13 -->
 
   <!-- 秒杀/百补入口码：三个按钮，点击弹出对应二维码（弹层与最新入口码共用） -->
@@ -3551,13 +3545,6 @@ window.TBParse = (function(){
     setHint('');
   });
 
-  // ---- 百补6万2次：固定入口码（链接里没有 itemIds，不可指定商品，与 6万秒杀共用次数）----
-  // 页面加载即出码，不用输入任何东西。
-  var BB62_URL = 'https://pages-fast.m.taobao.com/wow/bz/jingmi/1993?sceneId=10021&fromToken=2Jwz17V05f7KKbXQz6urpKhK8JoU1UdUWUDUVURUJhWJ&deliveryId=104283&prismTrace=104283&red_packet_channel=farmorder&bybtSceneId=babaFarmFertilizer&farmMemkv=true&spm=a2141.7631565.tbshopmod-series_title_link.0';
-  var qr62 = document.getElementById('bb62QrBox');
-  var open62 = document.getElementById('bb62OpenBtn');
-  if (qr62) draw(qr62, BB62_URL, 240);
-  if (open62) open62.addEventListener('click', function(){ window.open(BB62_URL, '_blank'); });
 })();
 </script>
 <script>
