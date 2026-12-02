@@ -70,6 +70,10 @@
   .d12-card { padding:16px 20px; }
   .d12-btnwrap { display:block; }
   .d12-btn { width:100%; padding:12px 10px; font-size:14px; }
+  /* 双十二红包卡：支付宝红包按钮，点击弹码（黑底白字，与新增入口按钮一致） */
+  .d12-ali-btn { width:100%; margin-top:8px; padding:11px 10px; font-size:14px; font-weight:700; background:#1a1a1a; border-color:#1a1a1a; color:#fff; }
+  .d12-ali-btn:hover { background:#333; border-color:#333; }
+  .d12-ali-btn .ali-sub { display:block; margin-top:2px; font-size:10px; font-weight:400; color:#bbb; }
   /* 红包口令卡：跑马灯上方，一排 3 个小按钮（最后一个跨整行） */
   .hb-grid-card { padding:16px 20px; }
   .hb-card-title { margin-bottom:10px; }
@@ -202,13 +206,14 @@
 
   <!-- 秒杀/百补入口码：三个按钮，点击弹出对应二维码（弹层与最新入口码共用） -->
   <div class="card" id="saleCard">
-    <div class="label qr-label">秒杀5.7万 / 秒杀4.3万 / 百补5.7万 / 秒杀18万 / 百补18万 / 6.5万一 / 6.5万二</div>
+    <div class="label qr-label">秒杀5.7万 / 秒杀4.3万 / 百补5.7万 / 秒杀18万 / 百补18万 / 百补18万指定 / 6.5万一 / 6.5万二</div>
     <div class="lt-btns">
       <button class="btn lt-btn" type="button" data-lt="3">秒杀5.7万</button>
       <button class="btn lt-btn" type="button" data-lt="4">秒杀4.3万</button>
       <button class="btn lt-btn" type="button" data-lt="5">百补5.7万</button>
       <button class="btn lt-btn" type="button" data-lt="6">秒杀18万</button>
       <button class="btn lt-btn" type="button" data-lt="7">百补18万</button>
+      <button class="btn lt-btn" type="button" data-lt="11">百补18万指定</button>
       <div class="lt-break"></div>
       <button class="btn lt-btn" type="button" data-lt="8">6.5万一</button>
       <button class="btn lt-btn" type="button" data-lt="9">6.5万二</button>
@@ -221,6 +226,7 @@
     <div class="label qr-label">双十二红包 · 点击领取</div>
     <div class="d12-btnwrap">
       <button class="hb-copy-btn d12-btn" id="d12Btn" type="button">双十二红包<span class="hb-sub">点击复制 淘宝打开</span></button>
+      <button class="btn lt-btn d12-ali-btn" id="aliBtn" type="button" data-lt="10">支付宝红包<span class="ali-sub">点击弹出二维码 · 支付宝扫码领取</span></button>
     </div>
   </div>
 
@@ -3637,7 +3643,11 @@ window.TBParse = (function(){
     { cap: '6.5万一',
       url: 'https://ku.m.taobao.com/search/m2.html?disableNav=YES&channelSpmA=farm&channelSpmB=26936491&channelSrp=hudong_bbnc2&bucketNo=21440118farmDynamicRuleVer4&ptsm=order.7980.75079&isDynamicFert=0&fixedFert=50000&feature=1&hdSecurity=1&enableRedPacket=1&hd=CgxpdGVtc19zZWFyY2giCWZlbml4X2tnYg&routeInteractEngine=1&hdIncentiveScene=11&adTrace=125400501040003__item_search.order__2147877c17945518543914987e0e89__N__5__0&settleType=afterTime&settleTime=0&shortTfs=dcd0912f1f2d09cc0180f7c5247aa0b1&ffs=&adScene=tmall-farm-ct-task-list&cloudSailSid=d83fc921de1ed7006af6b02e00e230fe&prismTrace=90023&farmMemkv=true&memkvKey=5387_1794551872932&activityId=100085&awardIndex=1&deliveryId=90023&implId=cloudsail_1412_125400501040003_90023_1&samplingRate=10&sceneId=5387&hd_from_id=100085&spm=farm.13840689.c1.d1&ad_type=1.0' },
     { cap: '6.5万二',
-      url: 'https://ku.m.taobao.com/farm/interact_ic.html?spm=farm.26936491.0.0&disableNav=YES&stay_track_bucket=0&orderTask=1&from=mp_history&keyword=5&channelSrp=hudong_bbnc&bucketNo=111farmDynamicRuleVer4&ptsm=order.7980.75085&isDynamicFert=0&fixedFert=80000&hdSecurity=1&enableRedPacket=1&k_use_rp=1&tasktype=interact_fenix_kgb&hd=CgxpdGVtc19zZWFyY2giCWZlbml4X2tnYg&routeInteractEngine=1&hdIncentiveScene=11&settleType=afterTime&settleTime=0&prismTrace=89639&farmMemkv=true&memkvKey=5387_1794569043870&activityId=100085&awardIndex=1&deliveryId=89639&samplingRate=10&sceneId=5387&hd_from_id=100085&' }
+      url: 'https://ku.m.taobao.com/farm/interact_ic.html?spm=farm.26936491.0.0&disableNav=YES&stay_track_bucket=0&orderTask=1&from=mp_history&keyword=5&channelSrp=hudong_bbnc&bucketNo=111farmDynamicRuleVer4&ptsm=order.7980.75085&isDynamicFert=0&fixedFert=80000&hdSecurity=1&enableRedPacket=1&k_use_rp=1&tasktype=interact_fenix_kgb&hd=CgxpdGVtc19zZWFyY2giCWZlbml4X2tnYg&routeInteractEngine=1&hdIncentiveScene=11&settleType=afterTime&settleTime=0&prismTrace=89639&farmMemkv=true&memkvKey=5387_1794569043870&activityId=100085&awardIndex=1&deliveryId=89639&samplingRate=10&sceneId=5387&hd_from_id=100085&' },
+    { cap: '支付宝红包',
+      url: 'https://qr.alipay.com/11w143337z3dflqzjmzzlb8' },
+    { cap: '百补18万指定',
+      url: 'https://pages-fast.m.taobao.com/wow/bz/jingmi/1993?x-ssr=true&disableNav=YES&x-preload=true&disableProgress=true&forceThemis=true&hd_from_id=100085&deliveryId=107901&sceneId=9850&itemIds=1070305953128&spm=a2141.7631565.tbshopmod-series_title_link.0' }
   ];
   var cache = [];   // 每张码只生成一次
   var mask = document.getElementById('ltMask');
