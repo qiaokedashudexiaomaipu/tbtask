@@ -3693,10 +3693,10 @@ window.TBParse = (function(){
 })();
 </script>
 <script>
-  // 灵感铺搜索码：页面加载即出码。链接 769 字符，码点很密：
+  // 灵感铺搜索码（桃花郎 20万）：页面加载即出码。链接较长，码点密：
   // 纠错等级 M（Q 会多出 15~20% 模块），且**不画中心水印**——水印白底会盖住长链码面导致扫不出。
 (function(){
-  var FARM_URL = 'https://ku.m.taobao.com/search/m2.html?disableNav=YES&channelSpmA=farm&channelSpmB=26936491&channelSrp=hudong_bbnc2&bucketNo=21440118farmDynamicRuleVer4&ptsm=order.7980.75079&orderTask=1&hdSecurity=1&hd=CgxpdGVtc19zZWFyY2giEmZlbml4X2l0ZW1zX3NlYXJjaA&adTrace=125400501040020__items_direct.order__214783e117944106097302990e1a4e__T__1__0&tasttype=%E7%81%B5%E6%84%9F%E9%93%BA&settleType=afterTime&settleTime=0&shortTfs=1b794cfaaa7807c429eb55332a0d2f9e&ffs=&adScene=tmall-farm-ct-task-list&cloudSailSid=c622c521c9c657006af48871008672b5&prismTrace=90722&farmMemkv=true&memkvKey=5387_1794410657271&activityId=100085&awardIndex=1&deliveryId=90722&fromToken=laWJ9KoQlSZg8zW8ERu5KJtpPlBTRhdUMUWUqUGUGhXW&implId=cloudsail_1410_125400501040020_90722_1&samplingRate=10&sceneId=5387&';
+  var FARM_URL = 'https://pages.tmall.com/wow/z/hdwk/hdsolution2/c-search-result_b?disableNav=YES&channelSpmA=farm&channelSpmB=26936491&channelSrp=hudong_bbnc2&bucketNo=21440118farmDynamicRuleVer4&ptsm=order.7980.75079&orderTask=1&hdSecurity=1&settleType=afterTime&settleTime=0&ffs=&adTrace=125400501040020__items_direct.order__214783e117944106097302990e1a4e__T__1__0&tasttype=%E7%81%B5%E6%84%9F%E9%93%BA&shortTfs=1b794cfaaa7807c429eb55332a0d2f9e&adScene=tmall-farm-ct-task-list&cloudSailSid=c6#keyword=%E6%A1%83%E8%8A%B1%E9%83%8E';
   var box = document.getElementById('farmQr');
   if (!box || typeof qrcode !== 'function') return;
   try {
