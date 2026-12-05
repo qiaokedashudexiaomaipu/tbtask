@@ -138,7 +138,7 @@
       <button class="hb-copy-btn" type="button">猫超福利<span class="hb-sub">点击复制 淘宝打开</span></button>
       <button class="hb-copy-btn" type="button">百补红包<span class="hb-sub">点击复制 淘宝打开</span></button>
       <button class="hb-copy-btn" type="button">视频红包<span class="hb-sub">点击复制 淘宝打开</span></button>
-      <button class="hb-copy-btn dark" type="button">18万<span class="hb-sub">点击复制 淘宝打开</span></button>
+      <button class="hb-copy-btn dark lt-btn" id="hbQrBtn" type="button" data-lt="12">过点淘6万<span class="hb-sub">点击弹出二维码</span></button>
     </div>
   </div>
 
@@ -3599,10 +3599,9 @@ window.TBParse = (function(){
     '68￥ HU108 3aHI6e0Xpyw￥ https://m.tb.cn/h.jQ17RY1  猫超省钱购',
     '57￥ MF278 KXuX6e0XAN0￥ https://m.tb.cn/h.jQ1iRgu  天喵超市福利攻略',
     '38￥ CZ005 bahu6e02ZAN￥ https://m.tb.cn/h.jQ1ixqg  百亿补贴福利攻略',
-    '18 HU108 666:/₴3Z2b6VZMnkQ✔三快来淘宝领购物红包，最高8元！全直播间通用哦～ https://m.tb.cn/h.jkdYeLo',
-    '秒杀18w肥料 每天一次 /vRTo6iWdxhy// CZ8744'
+    '18 HU108 666:/₴3Z2b6VZMnkQ✔三快来淘宝领购物红包，最高8元！全直播间通用哦～ https://m.tb.cn/h.jkdYeLo'
   ];
-  var hbBtns = document.querySelectorAll('.hb-copy-btn');
+  var hbBtns = document.querySelectorAll('#hbCard .hb-copy-btn:not(.lt-btn)');  // 仅红包卡复制按钮；排除弹码按钮（过点淘6万）与 d12Btn
   for (var h = 0; h < hbBtns.length; h++){
     bindCopy(hbBtns[h], HB_TEXTS[h], 'hb-copy-btn', hbBtns[h].innerHTML);
   }
