@@ -144,7 +144,7 @@
 
     <div class="tabbar" id="tabBar">
     <button class="tabbtn active" data-tab="default" type="button">秒杀5.7 4.3 指定</button>
-    <button class="tabbtn" data-tab="bb" type="button">百补5.7 18万指定</button>
+    <button class="tabbtn" data-tab="bb" type="button">百补5.7指定</button>
   </div>
 
   <div id="paneDefault">
@@ -176,7 +176,7 @@
 
   <div id="paneBb13" style="display:none;">
   <div class="card" id="bbPinCard">
-    <div class="label">百亿补贴 5.7万 / 18万 · 粘贴一次，生成「5.7万 / 18万」指定商品二维码</div>
+    <div class="label">百亿补贴 5.7万 · 粘贴一次，生成「5.7万」指定商品二维码</div>
     <textarea class="share-input" id="bbPinInput" placeholder="把百亿补贴商品的分享文案整段粘进来，例如：&#10;【淘宝】https://c.tb.cn/h.xxxx?tk=xxx CZ007 「商品标题」&#10;点击链接直接打开 或者 淘宝搜索直接打开&#10;也可直接粘贴纯数字商品 ID"></textarea>
     <div class="btn-row">
       <button class="btn primary" id="bbPinParseBtn" type="button">解析并生成二维码</button>
@@ -191,10 +191,6 @@
       <div class="bb-item">
         <div class="qr-label">百亿补贴 · 5.7万（指定商品）</div>
         <div class="qr-box" id="bb57PinQr"></div>
-      </div>
-      <div class="bb-item">
-        <div class="qr-label">百亿补贴 · 18万（指定商品）</div>
-        <div class="qr-box" id="bb18PinQr"></div>
       </div>
       <div class="tip">淘宝关注 <b style="color:var(--orange)">《乔克大叔的小卖铺》</b></div>
     </div>
@@ -3429,8 +3425,6 @@ window.TBParse = (function(){
 <script>
 (function(){
   var BB57_TPL = 'https://pages-fast.m.taobao.com/wow/bz/jingmi/1993?ut_sk=1.YdHblxO5KYIDACtPmL%2BvOwx0_21380790_1791129541990.Copy.baibupindao&memkvKey=5387_1791129825092&fromToken=DzXMoMaflGB80j6KHNX5uoAOgT9UdU2U8UjU7UAUKk&forceThemis=true&sceneId=5387&disableProgress=true&spmb=46066528&red_packet_channel=farmorder&implId=other_1373_3194018_101097_0&originQueryId=213e07c517911298168478610e124f&bybtSceneId=babaFarmFertilizer&spm=farm.13840689.tasklist-pentaprism.101097&sourceType=other&x-ssr=true&farmMemkv=true&suid=AD54C20F-DA64-4D8F-8CBC-C5C20664DE06&prismTrace=101097&x-preload=true&deliveryId=101097&disableNav=YES&hd_from_id=100085&un=3b0397dc6ec6236e4c6e4bed9157ce66&share_crt_v=1&un_site=0&sp_tk=bnJKOFRwWUczdFk%3D&cpp=1&shareurl=true&short_name=h.8C8Aked&app=macos_safari&spm=a2141.7631565.tbshopmod-img_poster.0&scm=1007.31166.351408.0&pvid=ec225a89-97f8-4c36-8db8-218a1ae6b343&itemIds=bbbbb&spm=a2141.7631565.tbshopmod-series_title_link.0';
-  // 18万指定：同一商品 ID，用 18万模板再出一张码（itemIds 占位 bbbbb）
-  var BB18_TPL = 'https://pages-fast.m.taobao.com/wow/bz/jingmi/1993?x-ssr=true&disableNav=YES&x-preload=true&disableProgress=true&forceThemis=true&hd_from_id=100085&deliveryId=107901&sceneId=9850&itemIds=bbbbb&spm=a2141.7631565.tbshopmod-series_title_link.0';
   var input = document.getElementById('bbPinInput');
   var hint = document.getElementById('bbPinHint');
   var btn = document.getElementById('bbPinParseBtn');
@@ -3438,7 +3432,6 @@ window.TBParse = (function(){
   var clearBtn = document.getElementById('bbPinClearBtn');
   var result = document.getElementById('bbPinResult');
   var qr57 = document.getElementById('bb57PinQr');
-  var qr18 = document.getElementById('bb18PinQr');
   var P = window.TBParse;
   if (!input || !btn) return;
   function setHint(m, c){ hint.textContent = m; hint.className = 'hint' + (c ? ' ' + c : ''); }
@@ -3458,9 +3451,8 @@ window.TBParse = (function(){
   function render(id){
     if (P) P.hideShortHelp();
     if (!draw(qr57, BB57_TPL.replace('bbbbb', id), 260)){ setHint('生成失败，请重试', 'err'); return; }
-    if (qr18) draw(qr18, BB18_TPL.replace('bbbbb', id), 260);
     result.style.display = '';
-    setHint('已指定商品 ' + id + '，「百亿补贴 5.7万 / 18万」二维码已生成 ✓', 'ok');
+    setHint('已指定商品 ' + id + '，「百亿补贴 5.7万」二维码已生成 ✓', 'ok');
     try { result.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
   }
   // 短链处理：自动新标签打开 → 复制地址栏 → 切回本页自动识别（同秒杀页逻辑）
@@ -3539,7 +3531,6 @@ window.TBParse = (function(){
     lastAuto = '';
     if (result) result.style.display = 'none';
     if (qr57) qr57.innerHTML = '';
-    if (qr18) qr18.innerHTML = '';
     if (P) P.hideShortHelp();
     setHint('');
   });
