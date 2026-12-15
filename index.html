@@ -157,6 +157,7 @@
       <button class="hb-copy-btn" type="button">猫超福利<span class="hb-sub">点击复制 淘宝打开</span></button>
       <button class="hb-copy-btn" type="button">百补红包<span class="hb-sub">点击复制 淘宝打开</span></button>
       <button class="hb-copy-btn" type="button">视频红包<span class="hb-sub">点击复制 淘宝打开</span></button>
+      <button class="hb-copy-btn dark lt-btn" id="ldlBtn" type="button" data-lt="25">乐动力一分购<span class="hb-sub">点击弹出二维码</span></button>
     </div>
   </div>
 
@@ -3683,7 +3684,9 @@ window.TBParse = (function(){
     { cap: '猫卡10万10次(低价随机刷，凌晨好刷)',
       url: 'https://ku.m.taobao.com/paipaile/result.html?disableNav=YES&keyword=%E7%8C%AB%E8%B6%85%E5%8D%A1&status_bar_transparent=true&hdSecurity=1&k_use_porder=1&prismTrace=89560&hd_from_id=100120&deliveryId=89560&sceneId=7980&spm=a2141.7631565.tbshopmod-photo_retouch.1&spm=a2141.7631565.tbshopmod-photo_retouch.1' },
     { cap: 'E卡10万10次(低价随机刷，凌晨好刷)',
-      url: 'https://ku.m.taobao.com/paipaile/result.html?disableNav=YES&keyword=%E7%8C%AB%E8%B6%85%E5%8D%A1&status_bar_transparent=true&hdSecurity=1&k_use_porder=1&prismTrace=75102&hd_from_id=100120&deliveryId=75102&sceneId=7980&spm=a2141.7631565.tbshopmod-photo_retouch.0&spm=a2141.7631565.tbshopmod-photo_retouch.0&spm=a2141.7631565.tbshopmod-photo_retouch.2#keyword=%E4%BA%AC%E4%B8%9Ce%E5%8D%A1&from=sp_suggest' }
+      url: 'https://ku.m.taobao.com/paipaile/result.html?disableNav=YES&keyword=%E7%8C%AB%E8%B6%85%E5%8D%A1&status_bar_transparent=true&hdSecurity=1&k_use_porder=1&prismTrace=75102&hd_from_id=100120&deliveryId=75102&sceneId=7980&spm=a2141.7631565.tbshopmod-photo_retouch.0&spm=a2141.7631565.tbshopmod-photo_retouch.0&spm=a2141.7631565.tbshopmod-photo_retouch.2#keyword=%E4%BA%AC%E4%B8%9Ce%E5%8D%A1&from=sp_suggest' },
+    { cap: '乐动力一分购',
+      url: 'https://tyssr.m.taobao.com/app/alisports-fe/monopoly/placeOrderGoods?moduleId=241&asTaskId=37077&asTaskType=GOODS_AD_ITEM_ORDER_TASK&dis-point=a21i0.handi2.0.0&spm=a21i0.monopoly.tasklist.37077&spm=a2141.7631565.tbshopmod-photo_retouch.2&spm=a2141.7631565.tbshopmod-photo_retouch.14' }
   ];
   var cache = [];   // 每张码只生成一次
   var mask = document.getElementById('ltMask');
