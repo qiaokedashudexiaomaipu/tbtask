@@ -128,6 +128,7 @@
   .tabbar { display:flex; gap:8px; margin-bottom:16px; }
   .tabbtn { flex:1; padding:11px 0; text-align:center; border:1px solid var(--line); border-radius:10px; background:#fff; color:var(--ink); font-size:15px; font-weight:600; cursor:pointer; }
   .tabbtn.active { background:var(--orange); border-color:var(--orange); color:#fff; }
+  .tabbtn .tab-sub { display:block; margin-top:2px; font-size:11px; font-weight:400; line-height:1.2; opacity:.85; }
 </style>
 </head>
 <body>
@@ -206,8 +207,8 @@
   </div>
 
     <div class="tabbar" id="tabBar">
-    <button class="tabbtn active" data-tab="default" type="button">秒杀5.7 4.3 指定</button>
-    <button class="tabbtn" data-tab="bb" type="button">百补5.7指定</button>
+    <button class="tabbtn active" data-tab="default" type="button">秒杀5.7 4.3 指定<span class="tab-sub">无法指定</span></button>
+    <button class="tabbtn" data-tab="bb" type="button">百补5.7指定<span class="tab-sub">无法指定</span></button>
   </div>
 
   <div id="paneDefault">
