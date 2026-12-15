@@ -54,6 +54,16 @@
   .more-qr-grid .mq-btn { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:74px; padding:8px 3px; border:1px solid #e63946; border-radius:9px; background:#fff; color:#e63946; font-family:inherit; font-size:14px; font-weight:700; line-height:1.35; text-align:center; cursor:pointer; transition:background .12s; }
   .more-qr-grid .mq-btn:hover { background:#fff4f4; }
   .more-qr-grid .mq-btn .mq-sub { display:block; font-size:11px; font-weight:400; line-height:1.3; }
+  /* 天猫2元红包 + 1.81秒杀入口 独立卡 */
+  #tmallCard .tm-wrap { display:flex; flex-direction:column; gap:10px; }
+  #tmallCard .tm-red { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 14px; border:1px solid #ff4a2e; border-radius:12px; background:#ff4a2e; color:#fff; font-family:inherit; text-align:left; cursor:pointer; transition:filter .12s; }
+  #tmallCard .tm-red:hover { filter:brightness(.96); }
+  #tmallCard .tm-red-left { display:flex; flex-direction:column; gap:3px; min-width:0; }
+  #tmallCard .tm-red-title { font-size:19px; font-weight:800; line-height:1.2; letter-spacing:1px; }
+  #tmallCard .tm-red-sub { font-size:11px; font-weight:400; opacity:.92; }
+  #tmallCard .tm-red-pill { flex:0 0 auto; background:#fff; color:#e6381c; font-size:14px; font-weight:700; padding:7px 16px; border-radius:999px; white-space:nowrap; }
+  #tmallCard .tm-black { width:100%; padding:15px 10px; border:1px solid #0d0d0d; border-radius:12px; background:#0d0d0d; color:#fff; font-family:inherit; font-size:19px; font-weight:700; letter-spacing:2px; cursor:pointer; transition:background .12s; }
+  #tmallCard .tm-black:hover { background:#222; }
   .more-qr-grid .mq-center-row { grid-column:1/-1; display:flex; justify-content:center; gap:9px; }
   .more-qr-grid .mq-center-row .mq-btn { flex:0 1 32%; }
   .more-qr-grid .mq-note { grid-column:1/-1; text-align:center; color:#e63946; font-size:11px; margin:-3px 0 0; }
@@ -178,6 +188,20 @@
       <button class="mq-btn lt-btn" type="button" data-lt="22">猫卡<br>10万10次</button>
       <button class="mq-btn lt-btn" type="button" data-lt="23">猫卡<br>10万10次</button>
       <button class="mq-btn lt-btn" type="button" data-lt="24">E卡<br>10万10次</button>
+    </div>
+  </div>
+
+  <!-- 天猫2元红包 + 1.81秒杀入口：点击弹层出码（ITEMS 26/27） -->
+  <div class="card" id="tmallCard">
+    <div class="tm-wrap">
+      <button class="tm-red lt-btn" type="button" data-lt="26">
+        <span class="tm-red-left">
+          <span class="tm-red-title">天猫2元红包</span>
+          <span class="tm-red-sub">限天猫app使用 · 点击弹出二维码</span>
+        </span>
+        <span class="tm-red-pill">立即领取</span>
+      </button>
+      <button class="tm-black lt-btn" type="button" data-lt="27">1.81秒杀入口</button>
     </div>
   </div>
 
@@ -3686,7 +3710,11 @@ window.TBParse = (function(){
     { cap: 'E卡10万10次(低价随机刷，凌晨好刷)',
       url: 'https://ku.m.taobao.com/paipaile/result.html?disableNav=YES&keyword=%E7%8C%AB%E8%B6%85%E5%8D%A1&status_bar_transparent=true&hdSecurity=1&k_use_porder=1&prismTrace=75102&hd_from_id=100120&deliveryId=75102&sceneId=7980&spm=a2141.7631565.tbshopmod-photo_retouch.0&spm=a2141.7631565.tbshopmod-photo_retouch.0&spm=a2141.7631565.tbshopmod-photo_retouch.2#keyword=%E4%BA%AC%E4%B8%9Ce%E5%8D%A1&from=sp_suggest' },
     { cap: '乐动力一分购',
-      url: 'https://tyssr.m.taobao.com/app/alisports-fe/monopoly/placeOrderGoods?moduleId=241&asTaskId=37077&asTaskType=GOODS_AD_ITEM_ORDER_TASK&dis-point=a21i0.handi2.0.0&spm=a21i0.monopoly.tasklist.37077&spm=a2141.7631565.tbshopmod-photo_retouch.2&spm=a2141.7631565.tbshopmod-photo_retouch.14' }
+      url: 'https://tyssr.m.taobao.com/app/alisports-fe/monopoly/placeOrderGoods?moduleId=241&asTaskId=37077&asTaskType=GOODS_AD_ITEM_ORDER_TASK&dis-point=a21i0.handi2.0.0&spm=a21i0.monopoly.tasklist.37077&spm=a2141.7631565.tbshopmod-photo_retouch.2&spm=a2141.7631565.tbshopmod-photo_retouch.14' },
+    { cap: '天猫2元红包',
+      url: 'https://pages-fast.m.taobao.com/wow/z/mp/hudong-dynamic/ibhkkjwzc6r734rjcrfd?x-ssr=true&disableNav=YES&deliveryId=103864&sceneId=8179&hd_fr&spm=a2141.7631565.tbshopmod-series_title_link.0&spm=a2141.7631565.tbshopmod-photo_retouch.0' },
+    { cap: '1.81秒杀入口',
+      url: 'https://pages-fast.m.taobao.com/wow/z/app/ltao-fe/xsms-waitou-b/home?spm=a2141.7631565.tbshopmod-series_title_link.0' }
   ];
   var cache = [];   // 每张码只生成一次
   var mask = document.getElementById('ltMask');
