@@ -50,7 +50,12 @@
   /* 秒杀/百补入口三按钮：黑底白字，hover 略提亮（只作用于 #saleCard） */
   #saleCard .lt-btn { background:#1a1a1a; border-color:#1a1a1a; color:#fff; font-weight:700; }
   #saleCard .lt-btn:hover { background:#333; border-color:#333; color:#fff; }
-  .more-qr-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:6px; }
+  .more-qr-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:9px; }
+  .more-qr-grid .mq-btn { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:74px; padding:8px 3px; border:1px solid #e63946; border-radius:9px; background:#fff; color:#e63946; font-family:inherit; font-size:14px; font-weight:700; line-height:1.35; text-align:center; cursor:pointer; transition:background .12s; }
+  .more-qr-grid .mq-btn:hover { background:#fff4f4; }
+  .more-qr-grid .mq-center-row { grid-column:1/-1; display:flex; justify-content:center; gap:9px; }
+  .more-qr-grid .mq-center-row .mq-btn { flex:0 1 32%; }
+  .more-qr-grid .mq-note { grid-column:1/-1; text-align:center; color:#e63946; font-size:11px; margin:-3px 0 0; }
   .lt-mask { position:fixed; inset:0; z-index:9999; display:none; align-items:center; justify-content:center; padding:20px; background:rgba(17,20,24,.62); }
   .lt-mask.show { display:flex; animation:ltFade .16s ease-out; }
   @keyframes ltFade { from { opacity:0; } to { opacity:1; } }
@@ -157,19 +162,21 @@
 
   <!-- 更多任务码：11 个按钮，点击弹层出码（文案在脚本 ITEMS 14~24） -->
   <div class="card hb-grid-card" id="moreQrCard">
-    <div class="label qr-label hb-card-title">更多任务码 · 点击弹出二维码</div>
     <div class="more-qr-grid">
-      <button class="hb-copy-btn dark lt-btn" type="button" data-lt="14">丰收20万(5次)<span class="hb-sub">点击弹出二维码</span></button>
-      <button class="hb-copy-btn dark lt-btn" type="button" data-lt="15">秒杀5.7万(1次)<span class="hb-sub">点击弹出二维码</span></button>
-      <button class="hb-copy-btn dark lt-btn" type="button" data-lt="16">秒杀5.3万(1次)<span class="hb-sub">点击弹出二维码</span></button>
-      <button class="hb-copy-btn dark lt-btn" type="button" data-lt="17">秒杀5.1万--4.3万(1次)<span class="hb-sub">点击弹出二维码</span></button>
-      <button class="hb-copy-btn dark lt-btn" type="button" data-lt="18">①搜索10万10次(可过点淘)<span class="hb-sub">点击弹出二维码</span></button>
-      <button class="hb-copy-btn dark lt-btn" type="button" data-lt="19">②搜索10万10次<span class="hb-sub">点击弹出二维码</span></button>
-      <button class="hb-copy-btn dark lt-btn" type="button" data-lt="20">搜索5万5次<span class="hb-sub">点击弹出二维码</span></button>
-      <button class="hb-copy-btn dark lt-btn" type="button" data-lt="21">3万3次<span class="hb-sub">点击弹出二维码</span></button>
-      <button class="hb-copy-btn dark lt-btn" type="button" data-lt="22">猫卡10万10次(低价随机刷，凌晨好刷)<span class="hb-sub">点击弹出二维码</span></button>
-      <button class="hb-copy-btn dark lt-btn" type="button" data-lt="23">猫卡10万10次(低价随机刷，凌晨好刷)<span class="hb-sub">点击弹出二维码</span></button>
-      <button class="hb-copy-btn dark lt-btn" type="button" data-lt="24">E卡10万10次(低价随机刷，凌晨好刷)<span class="hb-sub">点击弹出二维码</span></button>
+      <button class="mq-btn lt-btn" type="button" data-lt="14">丰收-20万<br>（5次）</button>
+      <button class="mq-btn lt-btn" type="button" data-lt="15">秒杀<br>5.7W/1次</button>
+      <button class="mq-btn lt-btn" type="button" data-lt="16">秒杀<br>5.3W/1次</button>
+      <button class="mq-btn lt-btn" type="button" data-lt="17">秒杀5.1-<br>4.3W/1次</button>
+      <button class="mq-btn lt-btn" type="button" data-lt="18">①搜索<br>10万10次</button>
+      <button class="mq-btn lt-btn" type="button" data-lt="19">②搜索<br>10万10次</button>
+      <div class="mq-center-row">
+        <button class="mq-btn lt-btn" type="button" data-lt="20">搜索5万<br>5次</button>
+        <button class="mq-btn lt-btn" type="button" data-lt="21">3万3次</button>
+      </div>
+      <div class="mq-note">低价随机刷(凌晨好刷)</div>
+      <button class="mq-btn lt-btn" type="button" data-lt="22">猫卡<br>10万10次</button>
+      <button class="mq-btn lt-btn" type="button" data-lt="23">猫卡<br>10万10次</button>
+      <button class="mq-btn lt-btn" type="button" data-lt="24">E卡<br>10万10次</button>
     </div>
   </div>
 
