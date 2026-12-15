@@ -252,11 +252,10 @@
     <div class="tip">点击按钮弹出二维码 · 手机淘宝「扫一扫」直接扫</div>
   </div>
 
-  <!-- 双十二红包：点击复制口令去淘宝领取，位于最新入口码卡片上方 -->
+  <!-- 支付宝红包：点击弹出二维码，位于最新入口码卡片上方 -->
   <div class="card d12-card" id="d12Card">
-    <div class="label qr-label">双十二红包 · 点击领取</div>
+    <div class="label qr-label">支付宝红包 · 点击领取</div>
     <div class="d12-btnwrap">
-      <button class="hb-copy-btn d12-btn" id="d12Btn" type="button">双十二红包<span class="hb-sub">点击复制 淘宝打开</span></button>
       <button class="btn lt-btn d12-ali-btn" id="aliBtn" type="button" data-lt="10">支付宝红包<span class="ali-sub">点击弹出二维码 · 支付宝扫码领取</span></button>
     </div>
   </div>
@@ -3648,10 +3647,7 @@ window.TBParse = (function(){
     bindCopy(hbBtns[h], HB_TEXTS[h], 'hb-copy-btn', hbBtns[h].innerHTML);
   }
 
-  // 双十二红包卡：单个复制按钮（在最新入口码卡片上方）
-  bindCopy(document.getElementById('d12Btn'),
-    '08￥ CA381 Gl1q6hZoT3t￥ https://m.tb.cn/h.jMsgik8  超级金币',
-    'hb-copy-btn d12-btn', '双十二红包<span class="hb-sub">点击复制 淘宝打开</span>');
+  // 双十二红包复制按钮已删除（仅保留支付宝红包弹码按钮）
 })();
 </script>
 <script>
