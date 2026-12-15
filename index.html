@@ -260,31 +260,12 @@
     </div>
   </div>
 
-  <!-- 最新固定入口码：三个按钮，点击弹出对应二维码（页面加载不出码，点开才生成） -->
-  <div class="card" id="latestCard">
-    <div class="label qr-label">最新 5万5次 10万10次 10万10次</div>
-    <div class="lt-btns">
-      <button class="btn lt-btn" type="button" data-lt="0">5万5次</button>
-      <button class="btn lt-btn" type="button" data-lt="1">10万10次</button>
-      <button class="btn lt-btn" type="button" data-lt="2">10万10次</button>
-    </div>
-    <div class="tip">点击按钮弹出二维码 · 手机淘宝「扫一扫」直接扫</div>
-  </div>
-
-  <!-- 最新入口码弹层：全局一个，内容按按钮切换 -->
+  <!-- 弹层：全局一个，内容按按钮切换 -->
   <div class="lt-mask" id="ltMask">
     <div class="lt-modal" role="dialog" aria-modal="true">
       <button class="lt-close" id="ltClose" type="button" aria-label="关闭">×</button>
       <div class="lt-cap" id="ltCap"></div>
       <div class="qr-box" id="ltQr"></div>
-    </div>
-  </div>
-
-  <!-- 灵感铺搜索码：直接展示，页面加载即出码，位于交流群卡片上方 -->
-  <div class="card" id="farmCard">
-    <div class="farm-item">
-      <div class="qr-box" id="farmQr"></div>
-      <div class="farm-tip">桃花郎20万</div>
     </div>
   </div>
 
@@ -3749,23 +3730,6 @@ window.TBParse = (function(){
   if (closeBtn) closeBtn.addEventListener('click', closeBox);
   if (mask) mask.addEventListener('click', function(e){ if (e.target === mask) closeBox(); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeBox(); });
-})();
-</script>
-<script>
-  // 灵感铺搜索码（桃花郎 20万）：页面加载即出码。链接较长，码点密：
-  // 纠错等级 M（Q 会多出 15~20% 模块），且**不画中心水印**——水印白底会盖住长链码面导致扫不出。
-(function(){
-  var FARM_URL = 'https://pages.tmall.com/wow/z/hdwk/hdsolution2/c-search-result_b?disableNav=YES&channelSpmA=farm&channelSpmB=26936491&channelSrp=hudong_bbnc2&bucketNo=21440118farmDynamicRuleVer4&ptsm=order.7980.75079&orderTask=1&hdSecurity=1&settleType=afterTime&settleTime=0&ffs=&adTrace=125400501040020__items_direct.order__214783e117944106097302990e1a4e__T__1__0&tasttype=%E7%81%B5%E6%84%9F%E9%93%BA&shortTfs=1b794cfaaa7807c429eb55332a0d2f9e&adScene=tmall-farm-ct-task-list&cloudSailSid=c6#keyword=%E6%A1%83%E8%8A%B1%E9%83%8E';
-  var box = document.getElementById('farmQr');
-  if (!box || typeof qrcode !== 'function') return;
-  try {
-    var qr = qrcode(0, 'M');
-    qr.addData(FARM_URL);
-    qr.make();
-    box.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
-  } catch (e) {
-    box.textContent = '二维码生成失败';
-  }
 })();
 </script>
 </body>
