@@ -64,6 +64,12 @@
   #tmallCard .tm-red-pill { flex:0 0 auto; background:#fff; color:#e6381c; font-size:14px; font-weight:700; padding:7px 16px; border-radius:999px; white-space:nowrap; }
   #tmallCard .tm-black { width:100%; padding:15px 10px; border:1px solid #0d0d0d; border-radius:12px; background:#0d0d0d; color:#fff; font-family:inherit; font-size:19px; font-weight:700; letter-spacing:2px; cursor:pointer; transition:background .12s; }
   #tmallCard .tm-black:hover { background:#222; }
+  /* 自封袋40万-60万玩法卡（更多任务码卡与天猫独立卡之间） */
+  #bagCard .bag-row { display:flex; justify-content:center; }
+  #bagCard .bag-btn { flex:0 1 46%; min-height:58px; padding:10px 3px; border:1px solid #e63946; border-radius:9px; background:#fff; color:#e63946; font-family:inherit; font-size:15px; font-weight:700; cursor:pointer; transition:background .12s; }
+  #bagCard .bag-btn:hover { background:#fff4f4; }
+  #bagCard .bag-tips { margin-top:10px; color:#555; font-size:12px; line-height:1.75; }
+  #bagCard .bag-tips p { margin:0; }
   .more-qr-grid .mq-center-row { grid-column:1/-1; display:flex; justify-content:center; gap:9px; }
   .more-qr-grid .mq-center-row .mq-btn { flex:0 1 32%; }
   .more-qr-grid .mq-note { grid-column:1/-1; text-align:center; color:#e63946; font-size:11px; margin:-3px 0 0; }
@@ -189,6 +195,20 @@
       <button class="mq-btn lt-btn" type="button" data-lt="22">猫卡<br>10万10次</button>
       <button class="mq-btn lt-btn" type="button" data-lt="23">猫卡<br>10万10次</button>
       <button class="mq-btn lt-btn" type="button" data-lt="24">E卡<br>10万10次</button>
+    </div>
+  </div>
+
+  <!-- 自封袋40万-60万玩法：单个弹码按钮 + 玩法说明（ITEMS 28） -->
+  <div class="card" id="bagCard">
+    <div class="label qr-label">自封袋40万-60万玩法</div>
+    <div class="bag-row">
+      <button class="bag-btn lt-btn" type="button" data-lt="28">自封袋10万</button>
+    </div>
+    <div class="bag-tips">
+      <p>①自封袋10万入口，找到0.51商品（自封袋店铺：浙江名科沪杭自封袋批发王企业店）</p>
+      <p>vip红包2元：加购4份。省钱卡3元：加购6份。</p>
+      <p>②下单结算时添加多个不一样收货地址，4份添加4个，6份添加6个。</p>
+      <p>③没有肥料到账的 推出店铺会员重新加会员。</p>
     </div>
   </div>
 
@@ -3715,7 +3735,9 @@ window.TBParse = (function(){
     { cap: '天猫2元红包',
       url: 'https://pages-fast.m.taobao.com/wow/z/mp/hudong-dynamic/ibhkkjwzc6r734rjcrfd?x-ssr=true&disableNav=YES&deliveryId=103864&sceneId=8179&hd_fr&spm=a2141.7631565.tbshopmod-series_title_link.0&spm=a2141.7631565.tbshopmod-photo_retouch.0' },
     { cap: '1.81秒杀入口',
-      url: 'https://pages-fast.m.taobao.com/wow/z/app/ltao-fe/xsms-waitou-b/home?spm=a2141.7631565.tbshopmod-series_title_link.0' }
+      url: 'https://pages-fast.m.taobao.com/wow/z/app/ltao-fe/xsms-waitou-b/home?spm=a2141.7631565.tbshopmod-series_title_link.0' },
+    { cap: '自封袋10万',
+      url: 'https://ku.m.taobao.com/paipaile/result.html?disableNav=YES&keyword=%E7%8C%AB%E8%B6%85%E5%8D%A1&status_bar_transparent=true&hdSecurity=1&k_use_porder=1&prismTrace=75102&hd_from_id=100120&deliveryId=75102&sceneId=7980&spm=a2141.7631565.tbshopmod-photo_retouch.0&spm=a2141.7631565.tbshopmod-photo_retouch.0&spm=a2141.7631565.tbshopmod-photo_retouch.2&spm=a2141.7631565.tbshopmod-photo_retouch.2&spm=a2141.7631565.tbshopmod-photo_retouch.1#keyword=%E8%87%AA%E5%B0%81%E8%A2%8B&from=sp_input' }
   ];
   var cache = [];   // 每张码只生成一次
   var mask = document.getElementById('ltMask');
