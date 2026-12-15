@@ -50,6 +50,7 @@
   /* 秒杀/百补入口三按钮：黑底白字，hover 略提亮（只作用于 #saleCard） */
   #saleCard .lt-btn { background:#1a1a1a; border-color:#1a1a1a; color:#fff; font-weight:700; }
   #saleCard .lt-btn:hover { background:#333; border-color:#333; color:#fff; }
+  .more-qr-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:6px; }
   .lt-mask { position:fixed; inset:0; z-index:9999; display:none; align-items:center; justify-content:center; padding:20px; background:rgba(17,20,24,.62); }
   .lt-mask.show { display:flex; animation:ltFade .16s ease-out; }
   @keyframes ltFade { from { opacity:0; } to { opacity:1; } }
@@ -151,6 +152,24 @@
       <button class="hb-copy-btn" type="button">百补红包<span class="hb-sub">点击复制 淘宝打开</span></button>
       <button class="hb-copy-btn" type="button">视频红包<span class="hb-sub">点击复制 淘宝打开</span></button>
       <button class="hb-copy-btn dark lt-btn" id="hbQrBtn" type="button" data-lt="12">过点淘6万<span class="hb-sub">点击弹出二维码</span></button>
+    </div>
+  </div>
+
+  <!-- 更多任务码：11 个按钮，点击弹层出码（文案在脚本 ITEMS 14~24） -->
+  <div class="card hb-grid-card" id="moreQrCard">
+    <div class="label qr-label hb-card-title">更多任务码 · 点击弹出二维码</div>
+    <div class="more-qr-grid">
+      <button class="hb-copy-btn dark lt-btn" type="button" data-lt="14">丰收20万(5次)<span class="hb-sub">点击弹出二维码</span></button>
+      <button class="hb-copy-btn dark lt-btn" type="button" data-lt="15">秒杀5.7万(1次)<span class="hb-sub">点击弹出二维码</span></button>
+      <button class="hb-copy-btn dark lt-btn" type="button" data-lt="16">秒杀5.3万(1次)<span class="hb-sub">点击弹出二维码</span></button>
+      <button class="hb-copy-btn dark lt-btn" type="button" data-lt="17">秒杀5.1万--4.3万(1次)<span class="hb-sub">点击弹出二维码</span></button>
+      <button class="hb-copy-btn dark lt-btn" type="button" data-lt="18">①搜索10万10次(可过点淘)<span class="hb-sub">点击弹出二维码</span></button>
+      <button class="hb-copy-btn dark lt-btn" type="button" data-lt="19">②搜索10万10次<span class="hb-sub">点击弹出二维码</span></button>
+      <button class="hb-copy-btn dark lt-btn" type="button" data-lt="20">搜索5万5次<span class="hb-sub">点击弹出二维码</span></button>
+      <button class="hb-copy-btn dark lt-btn" type="button" data-lt="21">3万3次<span class="hb-sub">点击弹出二维码</span></button>
+      <button class="hb-copy-btn dark lt-btn" type="button" data-lt="22">猫卡10万10次(低价随机刷，凌晨好刷)<span class="hb-sub">点击弹出二维码</span></button>
+      <button class="hb-copy-btn dark lt-btn" type="button" data-lt="23">猫卡10万10次(低价随机刷，凌晨好刷)<span class="hb-sub">点击弹出二维码</span></button>
+      <button class="hb-copy-btn dark lt-btn" type="button" data-lt="24">E卡10万10次(低价随机刷，凌晨好刷)<span class="hb-sub">点击弹出二维码</span></button>
     </div>
   </div>
 
@@ -3658,7 +3677,29 @@ window.TBParse = (function(){
     { cap: '过点淘6万',
       url: 'https://ku.m.taobao.com/farm/interact_ic.html?disableNav=YES&stay_track_bucket=0&orderTask=1&placeholder=&from=mp_input&channelSrp=hudong_bbnc2&activityId=100085&deliveryId=46315&feature=1&isDynamicFert=0&sceneId=5387&hdSecurity=1&farmMemkv=true&ptsm=order.7980.75086&fixedFert=100000&hd=CgxpdGVtc19zZWFyY2giCWZlbml4X2tnYg&bucketNo=111&hdIncentiveScene=11&keyword=&spm=a2141.7631565.tbshopmod-series_title_link.0' },
     { cap: '桃花郎20万',
-      url: 'https://pages.tmall.com/wow/z/hdwk/hdsolution2/c-search-result_b?disableNav=YES&channelSpmA=farm&channelSpmB=26936491&channelSrp=hudong_bbnc2&bucketNo=21440118farmDynamicRuleVer4&ptsm=order.7980.75079&orderTask=1&hdSecurity=1&settleType=afterTime&settleTime=0&ffs=&adTrace=125400501040020__items_direct.order__214783e117944106097302990e1a4e__T__1__0&shortTfs=1b794cfaaa7807c429eb55332a0d2f9e&adScene=tmall-farm-ct-task-list&cloudSailSid=c6&spm=a2141.7631565.tbshopmod-photo_retouch.1&spm=a2141.7631565.tbshopmod-photo_retouch.5#keyword=%E6%A1%83%E8%8A%B1%E9%83%8E' }
+      url: 'https://pages.tmall.com/wow/z/hdwk/hdsolution2/c-search-result_b?disableNav=YES&channelSpmA=farm&channelSpmB=26936491&channelSrp=hudong_bbnc2&bucketNo=21440118farmDynamicRuleVer4&ptsm=order.7980.75079&orderTask=1&hdSecurity=1&settleType=afterTime&settleTime=0&ffs=&adTrace=125400501040020__items_direct.order__214783e117944106097302990e1a4e__T__1__0&shortTfs=1b794cfaaa7807c429eb55332a0d2f9e&adScene=tmall-farm-ct-task-list&cloudSailSid=c6&spm=a2141.7631565.tbshopmod-photo_retouch.1&spm=a2141.7631565.tbshopmod-photo_retouch.5#keyword=%E6%A1%83%E8%8A%B1%E9%83%8E' },
+    { cap: '丰收20万(5次)',
+      url: 'https://pages.tmall.com/wow/z/hdwk/hdsolution2/c-search-result_b?disableNav=YES&channelSpmA=farm&channelSpmB=26936491&channelSrp=hudong_bbnc2&bucketNo=21440118farmDynamicRuleVer4&ptsm=order.7980.75079&orderTask=1&hdSecurity=1&settleType=afterTime&settleTime=0&ffs=&adTrace=125400501040020__items_direct.order__214783e117944106097302990e1a4e__T__1__0&tasttype=%E7%81%B5%E6%84%9F%E9%93%BA&shortTfs=1b794cfaaa7807c429eb55332a0d2f9e&adScene=tmall-farm-ct-task-list&cloudSailSid=c6&spm=a2141.7631565.tbshopmod-series_title_link.0#keyword=%E6%8A%BD%E7%BA%B8&from=sp_input' },
+    { cap: '秒杀5.7万(1次)',
+      url: 'https://pages-fast.m.taobao.com/wow/z/app/ltao-fe/tbms-cooperation/home?asac=2A24229CRW8AFXDCFEMN20&deliveryId=101028&disableNav=YES&disableProgress=true&farmMemkv=true&forceThemis=true&fromToken=no5EJEeF2AqjgnZ0CRXZCgBBNt5UNUvUwUrU5UMUBk&hd_from_id=100085&implId=other_1390_3235046_101028_0&memkvKey=5387_1792663420709&originQueryId=213e075017926634177987968e128f&prismTrace=101028&scene=wt&sceneId=5387&spm=a2141.7631565.tbshopmod-photo_retouch.9&spma=farm&spmb=46023237&taskFrom=wulengjing&taskhubType=taskhubcc&x-preload=true&x-sec=wua&x-ssr=true&scm=1007.31166.221028.0&pvid=2baf24d6-506c-4df3-91fa-a520c41c20b7&spm=a2141.7631565.tbshopmod-series_title_link.0' },
+    { cap: '秒杀5.3万(1次)',
+      url: 'https://pages-fast.m.taobao.com/wow/z/app/ltao-fe/tbms-cooperation/home?asac=2A24229CRW8AFXDCFEMN20&deliveryId=104511&disableNav=YES&disableProgress=true&disableRedirect=tr&farmMemkv=true&forceThemis=true&fromToken=E2O0o0atxzE2VRavhqLKuXMAxhkUZU5UQUKUnUBUo5&hd_from_id=100085&implId=other_1399_3310015_104511_0&memkvKey=5387_1793455351972&originQueryId=2150444317934553485722870e10ff&prismTrace=104511&sceneId=5387&skeleton=true&spm=farm.13840689.tasklist-pentaprism.104511&spma=farm&spmb=xsmsxiadan01&status_bar_transparent=true&x-preload=true&x-sec=wua&x-ssr=true&spm=a2141.7631565.tbshopmod-img_poster.0&scm=1007.31166.351408.0&pvid=1585898e-491f-41b9-bbb9-7a0fa1fbf194&spm=a2141.7631565.tbshopmod-series_title_link.0' },
+    { cap: '秒杀5.1万--4.3万(1次)',
+      url: 'https://pages-fast.m.taobao.com/wow/z/app/ltao-fe/tbms-cooperation/home?x-ssr=true&forceThemis=true&disableNav=YES&x-preload=true&disableProgress=true&x-sec=wua&asac=2A24229CRW8AFXDCFEMN20&scene=wt&spma=farm&spmb=46023237&taskFrom=wulengjing&taskhubType=taskhubcc&prismTrace=101028&farmMemkv=true&memkvKey=7506_1795756528978&hd_from_id=100085&deliveryId=70424&implId=other_1426_3235046_70424_0&sceneId=7506&originQueryId=2147823217957564626378986e1f0c&spm=farm.13840689.tasklist-pentaprism.70424&spm=a2141.7631565.tbshopmod-photo_retouch.1&spm=a2141.7631565.tbshopmod-series_title_link.0' },
+    { cap: '①搜索10万10次(可过点淘)',
+      url: 'https://ku.m.taobao.com/paipaile/result.html?disableNav=YES&keyword=%E4%B9%9C%E5%85%8B%E5%A4%A7%E5%8F%94%E7%9A%84%E5%B0%8F%E5%8D%96%E9%93%BA&status_bar_transparent=true&hdSecurity=1&k_use_porder=1&prismTrace=75102&hd_from_id=100120&deliveryId=75102&sceneId=7980&spm=a2141.7631565.tbshopmod-photo_retouch.9&spm=a2141.7631565.tbshopmod-series_title_link.0&from=sp_input&spm=a2141.7631565.tbshopmod-series_title_link.0&spm=a2141.7631565.tbshopmod-series_title_link.0#' },
+    { cap: '②搜索10万10次',
+      url: 'https://ku.m.taobao.com/paipaile/result.html?disableNav=YES&status_bar_transparent=true&hdSecurity=1&k_use_porder=1&prismTrace=93820&hd_from_id=100120&deliveryId=93820&sceneId=7980&spm=a2141.7631565.tbshopmod-photo_retouch.10&spm=a2141.7631565.tbshopmod-series_title_link.0#keyword=%E4%B9%9C%E5%85%8B%E5%A4%A7%E5%8F%94%E7%9A%84%E5%B0%8F%E5%8D%96%E9%93%BA&from=sp_input' },
+    { cap: '搜索5万5次',
+      url: 'https://kus.m.taobao.com/path_1690441647415?disableNav=YES&hdIncentiveScene=11&stay_track_bucket=0&k_use_rp=1&from=mp_history&keyword=%E4%B9%9C%E5%85%8B%E5%A4%A7%E5%8F%94%E7%9A%84%E5%B0%8F%E5%8D%96%E9%93%BA&tasktype=interact_fenix_kgb&channelSrp=hudong_bbnc2&ptsm=order.7980.75079&orderTask=1&hdSecurity=1&hd=CgxpdGVtc19zZWFyY2giEmZlbml4X2l0ZW1zX3NlYXJjaA&settleType=afterTime&settleTime=0&ffs=&prismTrace=46315&farmMemkv=true&memkvKey=5387_1794410657271&activityId=100085&deliveryId=46315&sceneId=5387&hd_from_id=100085&clickid=A17_392032769317944106573208071&ad_type=1.0&spm=a2141.7631565.tbshopmod-photo_retouch.4&spm=a2141.7631565.tbshopmod-series_title_link.0&from=sp_input&spm=a2141.7631565.tbshopmod-series_title_link.0&spm=a2141.7631565.tbshopmod-series_title_link.0' },
+    { cap: '3万3次',
+      url: 'https://s.m.taobao.com/h5?ut_sk=1.ZC1UjtEDtWEDAO39DTGUa/RG_21380790_1796038669775.Copy.shoutaosearch&q=%E5%A4%A9%E7%8C%AB%E8%B6%85%E5%B8%822%E5%85%83%E5%8D%A1&enableVoiceInput2026=true&suggest_rn=bucketid_41-rn_A362A8F09195A3C398DB8334E6DE80B4&index=1&g_closeModues=tab%2Conesearch%2Csc&needTabs=true&lastQ=e%E5%8D%A11%E5%85%83&spm=farm.29088907&sourceType=other&g_historyOn=true&voiceAnimation=true&monitorCountry=CN&history_query_from=suggest_all-queryBE2&suid=96C54B75-A2EA-4242-913E-AB2FB0DC1AFC&g_searchAdRate=75&g_csearchdoor_spm=farm.29088907&g_channelSrp=babanongchang_shouye&from=nt_combine_history&xsearchFromSearchDoor=true&g_s_share_reflow=1&un=37d0da62fc594190d9378eee1c005948&share_crt_v=1&un_site=0&sp_tk=ZWlJbzZpMFFPOVI%3D&bc_fl_src=share-1041573744624775-2-1&cpp=1&shareurl=true&short_name=h.jJuiY0B&app=weixin&spm=a2141.7631565.tbshopmod-series_title_link.0' },
+    { cap: '猫卡10万10次(低价随机刷，凌晨好刷)',
+      url: 'https://ku.m.taobao.com/paipaile/result.html?disableNav=YES&keyword=%E7%8C%AB%E8%B6%85%E5%8D%A1&status_bar_transparent=true&hdSecurity=1&k_use_porder=1&prismTrace=75102&hd_from_id=100120&deliveryId=75102&sceneId=7980&spm=a2141.7631565.tbshopmod-photo_retouch.0&spm=a2141.7631565.tbshopmod-photo_retouch.0' },
+    { cap: '猫卡10万10次(低价随机刷，凌晨好刷)',
+      url: 'https://ku.m.taobao.com/paipaile/result.html?disableNav=YES&keyword=%E7%8C%AB%E8%B6%85%E5%8D%A1&status_bar_transparent=true&hdSecurity=1&k_use_porder=1&prismTrace=89560&hd_from_id=100120&deliveryId=89560&sceneId=7980&spm=a2141.7631565.tbshopmod-photo_retouch.1&spm=a2141.7631565.tbshopmod-photo_retouch.1' },
+    { cap: 'E卡10万10次(低价随机刷，凌晨好刷)',
+      url: 'https://ku.m.taobao.com/paipaile/result.html?disableNav=YES&keyword=%E7%8C%AB%E8%B6%85%E5%8D%A1&status_bar_transparent=true&hdSecurity=1&k_use_porder=1&prismTrace=75102&hd_from_id=100120&deliveryId=75102&sceneId=7980&spm=a2141.7631565.tbshopmod-photo_retouch.0&spm=a2141.7631565.tbshopmod-photo_retouch.0&spm=a2141.7631565.tbshopmod-photo_retouch.2#keyword=%E4%BA%AC%E4%B8%9Ce%E5%8D%A1&from=sp_suggest' }
   ];
   var cache = [];   // 每张码只生成一次
   var mask = document.getElementById('ltMask');
