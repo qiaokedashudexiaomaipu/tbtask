@@ -92,6 +92,10 @@
   .d12-ali-btn { width:100%; margin-top:8px; padding:11px 10px; font-size:14px; font-weight:700; background:#1a1a1a; border-color:#1a1a1a; color:#fff; }
   .d12-ali-btn:hover { background:#333; border-color:#333; }
   .d12-ali-btn .ali-sub { display:block; margin-top:2px; font-size:10px; font-weight:400; color:#bbb; }
+  /* 快递回收提示卡：支付宝红包上方，橙红渐变醒目提示 + 微信号胶囊 */
+  .recycle-card { text-align:center; background:linear-gradient(135deg,#ff5000,#ff7a29); border-color:transparent; padding:18px 20px; }
+  .recycle-title { font-size:16px; font-weight:700; color:#fff; line-height:1.5; }
+  .recycle-wx { display:inline-block; margin-top:8px; padding:6px 20px; border-radius:999px; background:#fff; color:#e64000; font-size:18px; font-weight:700; letter-spacing:1px; }
   /* 红包口令卡：跑马灯上方，一排 3 个小按钮（最后一个跨整行） */
   .hb-grid-card { padding:16px 20px; }
   .hb-card-title { margin-bottom:10px; }
@@ -279,6 +283,12 @@
       <button class="btn lt-btn" type="button" data-lt="9">6.5万二</button>
     </div>
     <div class="tip">点击按钮弹出二维码 · 手机淘宝「扫一扫」直接扫</div>
+  </div>
+
+  <!-- 快递回收提示：需要快递回收，加微信 w00101q -->
+  <div class="card recycle-card" id="recycleCard">
+    <div class="recycle-title">需要快递回收 ➕</div>
+    <div class="recycle-wx">w00101q</div>
   </div>
 
   <!-- 支付宝红包：点击弹出二维码，位于最新入口码卡片上方 -->
