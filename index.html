@@ -84,11 +84,6 @@
   .lt-close { position:absolute; top:6px; right:6px; width:34px; height:34px; line-height:1; font-size:22px; color:#9aa0a6; background:none; border:0; border-radius:50%; cursor:pointer; }
   .lt-close:hover { background:#f3f4f6; color:#374151; }
   body.lt-lock { overflow:hidden; }
-  /* 灵感铺搜索码：链接 700+ 字符，码点很密，一列居中、码面给足物理像素 */
-  .farm-item { text-align:center; margin-top:14px; }
-  .farm-item .qr-box { display:block; margin:0 auto; width:100%; max-width:320px; box-sizing:border-box; padding:12px; }
-  .farm-item .qr-box svg { display:block; width:100%; height:auto; }
-  .farm-item .farm-tip { margin-top:10px; font-size:13px; font-weight:600; line-height:1.6; color:#c2410c; background:#fff8f0; border:1px solid #fed7aa; border-radius:8px; padding:9px 12px; }
   /* 双十二红包卡：单个整行复制按钮，复用红包口令按钮样式 */
   .d12-card { padding:16px 20px; }
   .d12-btnwrap { display:block; }
@@ -148,18 +143,6 @@
       <div class="shop-title">关注「乔克大叔的小卖铺」</div>
     </div>
     <div class="shop-divider"></div>
-  </div>
-
-  <!-- 店铺肥料页面直达：页面加载即出码 + 复制链接发给旺旺 -->
-  <div class="card" id="shopFertCard">
-    <div class="qr-label" style="text-align:center;">店铺肥料页面直达</div>
-    <div class="farm-item" style="margin-top:0;">
-      <div class="qr-box" id="shopFertQr"></div>
-      <div class="farm-tip">扫码直达店铺肥料页面 · 复制链接发给旺旺</div>
-    </div>
-    <div class="btn-row">
-      <button class="btn primary" id="shopFertCopyBtn" type="button">复制链接 发给旺旺</button>
-    </div>
   </div>
 
   <!-- 红包口令卡：跑马灯上方，一排 3 个按钮，点击复制口令去淘宝打开（文案在脚本 HB_TEXTS） -->
@@ -3644,19 +3627,6 @@ window.TBParse = (function(){
   bindCopy(document.getElementById('shopCopyBtn'),
     '【淘宝】07£KwSSfsLA89d✔ https://m.tb.cn/h.7YTa2ECwqJOLASh  CZ193 乔克大叔的小卖铺\n点击链接直接打开 或者 淘宝搜索直接打开',
     'shop-copy-btn', '点击复制<br>打开淘宝直达乔克店铺首页');
-
-  // 店铺肥料页面直达：页面加载即出码 + 复制链接发给旺旺
-  var SHOP_FERT_URL = 'https://shop.m.taobao.com/shop/shop_index.htm?sellerId=109699904&shopId=57233489&inShopPageId=473298493&pathInfo=shop/index2';
-  var fertBox = document.getElementById('shopFertQr');
-  if (fertBox && typeof qrcode === 'function'){
-    try {
-      var fqr = qrcode(0, 'M');
-      fqr.addData(SHOP_FERT_URL);
-      fqr.make();
-      fertBox.innerHTML = fqr.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
-    } catch (e) { fertBox.textContent = '二维码生成失败'; }
-  }
-  bindCopy(document.getElementById('shopFertCopyBtn'), SHOP_FERT_URL, 'btn primary', '复制链接 发给旺旺');
 
   // 红包口令卡（跑马灯上方）：按钮顺序与 HB_TEXTS 一一对应，点击复制整段口令
   var HB_TEXTS = [
