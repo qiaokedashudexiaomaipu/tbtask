@@ -123,10 +123,7 @@
   .note { font-size:12px; color:var(--sub); line-height:1.8; }
   .shop { display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
   .shop-divider { width:1px; align-self:stretch; background:var(--line); }
-  .shop-copy-btn { flex-shrink:0; width:106px; min-height:88px; display:flex; align-items:center; justify-content:center; padding:10px 8px; border:0; border-radius:9px; background:linear-gradient(135deg,#ff5000,#ff7a29); color:#fff; font-size:12px; font-weight:700; line-height:1.45; text-align:center; font-family:inherit; cursor:pointer; }
-  .shop-copy-btn:hover { filter:brightness(1.05); }
-  .shop-copy-btn:active { filter:brightness(.94); }
-  .shop-copy-btn.done { background:linear-gradient(135deg,#16a34a,#22c55e); }
+  .shop-copy-btn { flex-shrink:0; width:106px; min-height:88px; display:flex; align-items:center; justify-content:center; padding:10px 8px; border:0; border-radius:9px; background:linear-gradient(135deg,#ff5000,#ff7a29); color:#fff; font-size:12px; font-weight:700; line-height:1.45; text-align:center; font-family:inherit; word-break:break-all; }
   .shop-title { font-weight:700; font-size:15px; margin-bottom:6px; }
   .shop-addr { color:var(--red); font-weight:700; font-size:13px; line-height:1.7; flex:1; min-width:0; }
   .shop-row { display:flex; align-items:center; gap:14px; flex:1 1 100%; }
@@ -237,13 +234,9 @@
 <div class="wrap">
   <div class="card shop">
     <div class="shop-row">
-    <button class="shop-copy-btn" id="shopCopyBtn" type="button">点击复制<br>打开淘宝直达乔克店铺首页</button>
+    <div class="shop-copy-btn" id="shopCopyBtn">需要快递回收 ➕w00101q</div>
       <div class="shop-addr">若有朋友不想要又不想拿的小快递可以下这里<br>江苏省苏州市工业园区星湖街218号A4-303B【请放入一楼大厅303的指定箱中】猪八戒 15606256831</div>
     </div>
-    <div class="shop-info">
-      <div class="shop-title">关注「乔克大叔的小卖铺」</div>
-    </div>
-    <div class="shop-divider"></div>
   </div>
 
   <!-- 红包口令卡：黑底，一排 3 个链接，点击直达各自口令的淘宝短链（链接在脚本 HB_LINKS） -->
@@ -258,6 +251,11 @@
       <a class="hb-copy-btn hb-link dark" href="javascript:void(0)">猫超福利<span class="hb-sub">点击跳转淘宝</span></a>
       <a class="hb-copy-btn hb-link dark" href="javascript:void(0)">百补红包<span class="hb-sub">点击跳转淘宝</span></a>
       <a class="hb-copy-btn hb-link dark" href="javascript:void(0)">视频红包<span class="hb-sub">点击跳转淘宝</span></a>
+      <a class="hb-copy-btn hb-link dark" href="javascript:void(0)">爱淘宝(0.15无门槛)<span class="hb-sub">点击跳转淘宝</span></a>
+      <a class="hb-copy-btn hb-link dark" href="javascript:void(0)">三个0.15<span class="hb-sub">点击跳转淘宝</span></a>
+      <a class="hb-copy-btn hb-link dark" href="javascript:void(0)">星光红包<span class="hb-sub">点击跳转淘宝</span></a>
+      <a class="hb-copy-btn hb-link dark" href="javascript:void(0)">摇钱树<span class="hb-sub">点击跳转淘宝</span></a>
+      <a class="hb-copy-btn hb-link dark" href="javascript:void(0)">猫猫币<span class="hb-sub">点击跳转淘宝</span></a>
       <button class="hb-copy-btn dark lt-btn" id="ldlBtn" type="button" data-lt="25">乐动力一分购<span class="hb-sub">点击弹出二维码</span></button>
     </div>
   </div>
@@ -3869,9 +3867,7 @@ window.TBParse = (function(){
     });
   }
 
-  bindCopy(document.getElementById('shopCopyBtn'),
-    '【淘宝】07£KwSSfsLA89d✔ https://m.tb.cn/h.7YTa2ECwqJOLASh  CZ193 乔克大叔的小卖铺\n点击链接直接打开 或者 淘宝搜索直接打开',
-    'shop-copy-btn', '点击复制<br>打开淘宝直达乔克店铺首页');
+  // 快递回收卡片：纯展示文案，无链接、不可点击复制
 
   // 红包口令卡（黑底）：8 个链接各自直达口令里的淘宝短链（点击跳转，不再复制）
   var HB_LINKS = [
@@ -3882,7 +3878,12 @@ window.TBParse = (function(){
     'https://m.tb.cn/h.jujKvkQ',   // 猫超省钱购
     'https://m.tb.cn/h.jFpePz6',   // 猫超福利
     'https://m.tb.cn/h.jwvCurr',   // 百补红包
-    'https://m.tb.cn/h.jqRD7is'    // 视频红包
+    'https://m.tb.cn/h.jqRD7is',    // 视频红包
+    'https://m.tb.cn/h.7MVxWZX',    // 爱淘宝(0.15无门槛)
+    'https://m.tb.cn/h.74SZzMR',    // 三个0.15
+    'https://m.tb.cn/h.ieYFB8E',    // 星光红包
+    'https://pages-fast.m.taobao.com/wow/z/mp/hudong-dynamic/ibhkkjwzc6r734rjcrfd?x-ssr=true&disableNav=YES&deliveryId=103864&sceneId=8179&hd_fr',   // 摇钱树
+    'https://pages-fast.m.taobao.com/wow/z/mp/channel-dynamic/cat-coin?x-ssr=true&skeleton=true&disableNav=YES&status_bar_transparent=true&forceThemis=true&enableTMABTestUrl=true&spm=a2141.7631565.tbshopmod-photo_retouch.10&spm=a2141.7631565.tbshopmod-photo_retouch.4&spm=a2141.7631565.tbshopmod-photo_retouch.12'   // 猫猫币
   ];
   var hbLinks = document.querySelectorAll('#hbCard a.hb-link');
   var hbIOS = /iPad|iPhone|iPod/.test(navigator.userAgent)
