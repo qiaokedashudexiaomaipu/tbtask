@@ -535,7 +535,7 @@
     <div class="jump-modal" role="dialog" aria-modal="true">
       <button class="lt-close" id="jumpClose" type="button" aria-label="关闭">×</button>
       <div class="jump-cap" id="jumpCap"></div>
-      <div class="jump-tip">点击后唤起淘宝 App 打开此入口</div>
+      <div class="jump-tip" id="jumpTip">点击后唤起淘宝 App 打开此入口</div>
       <a class="jump-go" id="jumpGo" href="javascript:void(0)">跳转淘宝</a>
     </div>
   </div>
@@ -3998,22 +3998,32 @@ window.TBParse = (function(){
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeBox(); });
 })();
 
-/* 导航卡点击 → 弹出「跳转淘宝」浮层；确认后跳到该卡片各自的链接（手机自动唤起淘宝 App） */
+/* 导航卡点击 → 弹出「跳转淘宝」浮层；确认后跳转
+   - iOS：用 taobao:// scheme 唤起淘宝 App 首页（https 链接的 Universal Link 在 iOS 常不触发，实测只在浏览器开网页）
+   - 安卓/其他：跳该卡片各自的 https 链接（App Links 可靠且能直达具体入口页）
+*/
 (function(){
   var nav = document.getElementById('ttNavCards');
   var jmask = document.getElementById('jumpMask');
   var jcap = document.getElementById('jumpCap');
+  var jtip = document.getElementById('jumpTip');
   var jgo = document.getElementById('jumpGo');
   var jclose = document.getElementById('jumpClose');
   if (!nav || !jmask || !jgo) return;
   var pendingHref = null;
   var lastFocus = null;
 
+  // iOS 判定（含 iPadOS 伪装成 Mac 的情况）
+  var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent)
+    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
   function openJump(href, label){
     pendingHref = href;
     jcap.textContent = label;
-    // iOS 只能用真实 <a href> 点击唤起淘宝（Universal Link）；JS 赋值 location.href 在 iOS 无效
-    jgo.setAttribute('href', href);
+    // iOS 用 taobao:// scheme 唤起（用户实测有效）；安卓保留各自 https 链接直达具体入口
+    var target = isIOS ? 'taobao://' : href;
+    jgo.setAttribute('href', target);
+    if (jtip) jtip.textContent = isIOS ? '点击后唤起淘宝 App 首页' : '点击后唤起淘宝 App 打开此入口';
     lastFocus = document.activeElement;
     jmask.classList.add('show');
     document.body.classList.add('lt-lock');
