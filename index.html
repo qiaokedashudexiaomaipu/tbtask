@@ -3,7 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>淘宝任务二维码生成器</title>
+<title>乔克大叔福利导航</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="乔克大叔福利导航">
+<meta name="theme-color" content="#111111">
+<link rel="apple-touch-icon" href="hehuo_icon.png">
 <style>
   :root { --bg:#f6f7f9; --card:#fff; --orange:#ff5000; --red:#c0392b; --ink:#1f2329; --sub:#6b7280; --line:#eceef1; --ok:#16a34a; }
   * { box-sizing:border-box; margin:0; padding:0; }
@@ -230,11 +236,33 @@
   #ttNavCards .promo-blue{background:linear-gradient(135deg,#4facfe,#2b7cff);color:#fff;border-radius:12px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;text-decoration:none;margin:0 14px 14px;box-shadow:var(--shadow);font-size:14px;font-weight:700;transition:transform .15s}
   #ttNavCards .promo-blue:active{transform:scale(.98)}
   #ttNavCards .promo-blue .go{background:rgba(255,255,255,.25);padding:5px 12px;border-radius:14px;font-size:12px;flex-shrink:0}
-  #ttNavCards .promo-blue .promo-blue-text{flex:1;text-align:center}
+  #ttNavCards .promo-blue .promo-blue-text{flex:1;text-align:center}  /* 添加到桌面：页面右上角悬浮按钮 + 操作指引浮层 */
+  .add-home-btn { position:fixed; top:8px; right:10px; z-index:9000; display:inline-flex; align-items:center; gap:4px; padding:7px 11px; border:1px solid #ffb37a; border-radius:999px; background:linear-gradient(135deg,#ff7a29,#ff5000); color:#fff; font-family:inherit; font-size:12px; font-weight:700; line-height:1; white-space:nowrap; cursor:pointer; box-shadow:0 4px 12px rgba(255,80,0,.3); -webkit-tap-highlight-color:transparent; }
+  .add-home-btn:active { filter:brightness(.94); }
+  .add-home-btn svg { width:13px; height:13px; flex:0 0 auto; }
+  .addhome-mask { position:fixed; inset:0; z-index:10000; display:none; align-items:center; justify-content:center; padding:20px; background:rgba(17,20,24,.62); }
+  .addhome-mask.show { display:flex; }
+  .addhome-modal { position:relative; width:100%; max-width:330px; padding:22px 20px 20px; background:#fff; border-radius:16px; text-align:center; box-shadow:0 18px 50px rgba(0,0,0,.28); }
+  .addhome-title { font-size:17px; font-weight:800; color:var(--ink); margin-bottom:10px; }
+  .addhome-tip { font-size:14px; line-height:1.8; color:#374151; text-align:left; white-space:pre-line; }
+  .addhome-close { position:absolute; top:6px; right:6px; width:34px; height:34px; line-height:1; font-size:22px; color:#9aa0a6; background:none; border:0; border-radius:50%; cursor:pointer; }
+  .addhome-close:hover { background:#f3f4f6; color:#374151; }
 
 </style>
 </head>
 <body>
+<!-- 添加到桌面：页面右上角悬浮按钮 + 指引浮层 -->
+<button class="add-home-btn" id="addHomeBtn" type="button" aria-label="添加到桌面">
+  <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>
+  添加到桌面
+</button>
+<div class="addhome-mask" id="addHomeMask">
+  <div class="addhome-modal" role="dialog" aria-modal="true" aria-labelledby="addHomeTitle">
+    <button class="addhome-close" id="addHomeClose" type="button" aria-label="关闭">×</button>
+    <div class="addhome-title" id="addHomeTitle">添加到桌面</div>
+    <div class="addhome-tip" id="addHomeTip"></div>
+  </div>
+</div>
 <div class="wrap">
   <div class="card shop">
     <div class="shop-row">
@@ -4071,6 +4099,69 @@ window.TBParse = (function(){
   if (jclose) jclose.addEventListener('click', closeJump);
   jmask.addEventListener('click', function(e){ if (e.target === jmask) closeJump(); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeJump(); });
+})();
+</script>
+<script>
+/* 添加到桌面：右上角按钮 → 优先原生安装提示（安卓 Chrome），否则按环境弹操作指引 */
+(function(){
+  var btn = document.getElementById('addHomeBtn');
+  var mask = document.getElementById('addHomeMask');
+  var tip = document.getElementById('addHomeTip');
+  var closeBtn = document.getElementById('addHomeClose');
+  if (!btn || !mask || !tip) return;
+  var promptEvt = null;
+
+  // 已从桌面图标启动（独立窗口）时隐藏按钮
+  try {
+    if ((window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true) {
+      btn.style.display = 'none';
+    }
+  } catch (e) {}
+
+  // 浏览器支持原生安装提示时先接下事件，点击按钮直接弹系统确认框
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault();
+    promptEvt = e;
+  });
+
+  function buildGuide(){
+    var ua = navigator.userAgent || '';
+    if (/MicroMessenger/i.test(ua)) {
+      return '当前在微信内打开，无法直接添加。\n1. 点右上角「···」\n2. 选择「在浏览器打开」\n3. 打开后再点右上角「添加到桌面」';
+    }
+    var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (isIOS) {
+      return 'iPhone / iPad（Safari）\n1. 点底部「分享」按钮（方框带向上箭头）\n2. 向下滑，选择「添加到主屏幕」\n3. 点右上角「添加」';
+    }
+    if (/Android/i.test(ua)) {
+      return '安卓手机\n点浏览器右上角「⋮」菜单 → 选择「添加到桌面」或「安装应用」\n（不同浏览器叫法略有差异）';
+    }
+    return '电脑浏览器\n点地址栏右侧的安装图标，或在浏览器菜单里选择「安装 / 添加到桌面」';
+  }
+  function openGuide(){
+    tip.textContent = buildGuide();
+    mask.classList.add('show');
+    document.body.classList.add('lt-lock');
+  }
+  function closeGuide(){
+    if (!mask.classList.contains('show')) return;
+    mask.classList.remove('show');
+    document.body.classList.remove('lt-lock');
+  }
+
+  btn.addEventListener('click', function(){
+    if (promptEvt) {
+      var p = promptEvt;
+      promptEvt = null;
+      try { p.prompt(); } catch (e) { openGuide(); return; }
+      if (p.userChoice && p.userChoice.then) p.userChoice.then(function(){}, function(){});
+      return;
+    }
+    openGuide();
+  });
+  if (closeBtn) closeBtn.addEventListener('click', closeGuide);
+  mask.addEventListener('click', function(e){ if (e.target === mask) closeGuide(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeGuide(); });
 })();
 </script>
 </body>
