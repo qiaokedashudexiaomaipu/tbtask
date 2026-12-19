@@ -77,12 +77,18 @@
   .lt-mask.show { display:flex; animation:ltFade .16s ease-out; }
   @keyframes ltFade { from { opacity:0; } to { opacity:1; } }
   .lt-modal { position:relative; width:100%; max-width:340px; padding:22px 20px 18px; background:#fff; border-radius:16px; text-align:center; box-shadow:0 18px 50px rgba(0,0,0,.28); animation:ltPop .18s ease-out; }
+  .jump-modal { position:relative; width:100%; max-width:340px; padding:22px 20px 18px; background:#fff; border-radius:16px; text-align:center; box-shadow:0 18px 50px rgba(0,0,0,.28); animation:ltPop .18s ease-out; }
   @keyframes ltPop { from { transform:scale(.94); opacity:.6; } to { transform:scale(1); opacity:1; } }
   .lt-modal .lt-cap { font-size:16px; font-weight:700; color:var(--red); margin-bottom:14px; }
   .lt-modal .qr-box { display:block; width:100%; max-width:280px; margin:0 auto; padding:10px; }
   .lt-modal .qr-box svg { display:block; width:100%; height:auto; }
   .lt-close { position:absolute; top:6px; right:6px; width:34px; height:34px; line-height:1; font-size:22px; color:#9aa0a6; background:none; border:0; border-radius:50%; cursor:pointer; }
   .lt-close:hover { background:#f3f4f6; color:#374151; }
+  /* 导航卡点击 → 跳转淘宝确认浮层 */
+  .jump-cap { font-size:17px; font-weight:700; color:var(--red); margin-bottom:8px; line-height:1.4; padding-right:26px; }
+  .jump-tip { font-size:12px; color:#8a8f99; margin-bottom:16px; }
+  .jump-go { display:block; width:100%; padding:13px; border:0; border-radius:12px; background:linear-gradient(135deg,#ff7300,#ff0036); color:#fff; font-family:inherit; font-size:16px; font-weight:700; cursor:pointer; }
+  .jump-go:active { filter:brightness(.94); }
   body.lt-lock { overflow:hidden; }
   /* 双十二红包卡：单个整行复制按钮，复用红包口令按钮样式 */
   .d12-card { padding:16px 20px; }
@@ -110,10 +116,6 @@
   .hb-copy-btn.dark .hb-sub { color:#bbb; }
   .hb-copy-btn.done { background:#e8f7ec; border-color:#a9e0ba; color:#16a34a; }
   .hb-copy-btn.done .hb-sub { color:#16a34a; }
-  /* 一键唤醒淘宝 App：点击卡片唤起淘宝，无文字只放图标 */
-  .tb-wake-card { display:flex; align-items:center; justify-content:center; height:66px; border-radius:12px; background:linear-gradient(135deg,#ff7300,#ff0036); box-shadow:var(--shadow); margin-bottom:14px; text-decoration:none; transition:filter .12s; }
-  .tb-wake-card:active { filter:brightness(.94); }
-  .tb-wake-card svg { width:38px; height:38px; }
   .hb-span2 { grid-column:1 / -1; }
   .note { font-size:12px; color:var(--sub); line-height:1.8; }
   .shop { display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
@@ -257,14 +259,6 @@
     </div>
   </div>
 
-  <!-- 一键唤醒淘宝 App：点击唤起淘宝（taobao:// scheme），无文字 -->
-  <a class="tb-wake-card" id="tbWakeCard" href="taobao://" aria-label="打开淘宝">
-    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-      <path d="M3 6h18"></path>
-      <path d="M16 10a4 4 0 0 1-8 0"></path>
-    </svg>
-  </a>
 
   <!-- ===== 天天有肥导航卡片（从 tt-youfei-nav 迁移，独立作用域） ===== -->
   <div id="ttNavCards">
@@ -533,6 +527,16 @@
       <button class="lt-close" id="ltClose" type="button" aria-label="关闭">×</button>
       <div class="lt-cap" id="ltCap"></div>
       <div class="qr-box" id="ltQr"></div>
+    </div>
+  </div>
+
+  <!-- 导航卡点击 → 跳转淘宝确认浮层 -->
+  <div class="lt-mask" id="jumpMask">
+    <div class="jump-modal" role="dialog" aria-modal="true">
+      <button class="lt-close" id="jumpClose" type="button" aria-label="关闭">×</button>
+      <div class="jump-cap" id="jumpCap"></div>
+      <div class="jump-tip">点击后唤起淘宝 App 打开此入口</div>
+      <button class="jump-go" id="jumpGo" type="button">跳转淘宝</button>
     </div>
   </div>
 
@@ -3992,6 +3996,55 @@ window.TBParse = (function(){
   if (closeBtn) closeBtn.addEventListener('click', closeBox);
   if (mask) mask.addEventListener('click', function(e){ if (e.target === mask) closeBox(); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeBox(); });
+})();
+
+/* 导航卡点击 → 弹出「跳转淘宝」浮层；确认后跳到该卡片各自的链接（手机自动唤起淘宝 App） */
+(function(){
+  var nav = document.getElementById('ttNavCards');
+  var jmask = document.getElementById('jumpMask');
+  var jcap = document.getElementById('jumpCap');
+  var jgo = document.getElementById('jumpGo');
+  var jclose = document.getElementById('jumpClose');
+  if (!nav || !jmask || !jgo) return;
+  var pendingHref = null;
+  var lastFocus = null;
+
+  function openJump(href, label){
+    pendingHref = href;
+    jcap.textContent = label;
+    lastFocus = document.activeElement;
+    jmask.classList.add('show');
+    document.body.classList.add('lt-lock');
+    jgo.focus();
+  }
+  function closeJump(){
+    if (!jmask.classList.contains('show')) return;
+    jmask.classList.remove('show');
+    document.body.classList.remove('lt-lock');
+    pendingHref = null;
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  // 事件委托：拦截导航卡内所有真实 http(s) 链接，教程占位（javascript:void(0)）不拦
+  nav.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || !nav.contains(a)) return;
+    var href = a.getAttribute('href') || '';
+    if (!/^https?:\/\//i.test(href)) return;   // 交回原行为（教程占位）
+    e.preventDefault();
+    var label = a.getAttribute('data-label') || a.textContent.trim() || '该入口';
+    openJump(href, label);
+  });
+
+  jgo.addEventListener('click', function(){
+    if (!pendingHref) return;
+    var u = pendingHref;
+    closeJump();
+    window.location.href = u;   // 手机淘宝 App 会通过 App Link 唤起
+  });
+  if (jclose) jclose.addEventListener('click', closeJump);
+  jmask.addEventListener('click', function(e){ if (e.target === jmask) closeJump(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeJump(); });
 })();
 </script>
 </body>
