@@ -3999,7 +3999,8 @@ window.TBParse = (function(){
 })();
 
 /* 导航卡点击 → 弹出「跳转淘宝」浮层；确认后跳转
-   - iOS：用 taobao:// scheme 唤起淘宝 App 首页（https 链接的 Universal Link 在 iOS 常不触发，实测只在浏览器开网页）
+   - iOS：把卡片 https 链接换成 taobao:// scheme，唤起 App 并直达该卡片对应入口页
+     （https 链接的 Universal Link 在 iOS 常不触发、实测只在浏览器开网页；纯 taobao:// 只到首页，故用 scheme+路径直达）
    - 安卓/其他：跳该卡片各自的 https 链接（App Links 可靠且能直达具体入口页）
 */
 (function(){
@@ -4020,10 +4021,11 @@ window.TBParse = (function(){
   function openJump(href, label){
     pendingHref = href;
     jcap.textContent = label;
-    // iOS 用 taobao:// scheme 唤起（用户实测有效）；安卓保留各自 https 链接直达具体入口
-    var target = isIOS ? 'taobao://' : href;
+    // iOS：把 https 链接换成 taobao:// scheme，唤起 App 并直达该卡片对应入口页（如 taobao://main.m.taobao.com/cart/index.html）
+    // 安卓/其他：保留各自 https 链接走 App Links 直达具体入口
+    var target = isIOS ? href.replace(/^https?:\/\//i, 'taobao://') : href;
     jgo.setAttribute('href', target);
-    if (jtip) jtip.textContent = isIOS ? '点击后唤起淘宝 App 首页' : '点击后唤起淘宝 App 打开此入口';
+    if (jtip) jtip.textContent = '点击后唤起淘宝 App 打开此入口';
     lastFocus = document.activeElement;
     jmask.classList.add('show');
     document.body.classList.add('lt-lock');
