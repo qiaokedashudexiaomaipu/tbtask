@@ -110,6 +110,10 @@
   .hb-copy-btn.dark .hb-sub { color:#bbb; }
   .hb-copy-btn.done { background:#e8f7ec; border-color:#a9e0ba; color:#16a34a; }
   .hb-copy-btn.done .hb-sub { color:#16a34a; }
+  /* 一键唤醒淘宝 App：点击卡片唤起淘宝，无文字只放图标 */
+  .tb-wake-card { display:flex; align-items:center; justify-content:center; height:66px; border-radius:12px; background:linear-gradient(135deg,#ff7300,#ff0036); box-shadow:var(--shadow); margin-bottom:14px; text-decoration:none; transition:filter .12s; }
+  .tb-wake-card:active { filter:brightness(.94); }
+  .tb-wake-card svg { width:38px; height:38px; }
   .hb-span2 { grid-column:1 / -1; }
   .note { font-size:12px; color:var(--sub); line-height:1.8; }
   .shop { display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
@@ -253,6 +257,14 @@
     </div>
   </div>
 
+  <!-- 一键唤醒淘宝 App：点击唤起淘宝（taobao:// scheme），无文字 -->
+  <a class="tb-wake-card" id="tbWakeCard" href="taobao://" aria-label="打开淘宝">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+      <path d="M3 6h18"></path>
+      <path d="M16 10a4 4 0 0 1-8 0"></path>
+    </svg>
+  </a>
 
   <!-- ===== 天天有肥导航卡片（从 tt-youfei-nav 迁移，独立作用域） ===== -->
   <div id="ttNavCards">
