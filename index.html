@@ -57,7 +57,7 @@
   #saleCard .lt-btn { background:#1a1a1a; border-color:#1a1a1a; color:#fff; font-weight:700; }
   #saleCard .lt-btn:hover { background:#333; border-color:#333; color:#fff; }
   .more-qr-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:9px; }
-  .more-qr-grid .mq-btn { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:74px; padding:8px 3px; border:1px solid #e63946; border-radius:9px; background:#fff; color:#e63946; font-family:inherit; font-size:14px; font-weight:700; line-height:1.35; text-align:center; cursor:pointer; transition:background .12s; }
+  .more-qr-grid .mq-btn { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:74px; padding:8px 3px; border:1px solid #e63946; border-radius:9px; background:#fff; color:#e63946; font-family:inherit; font-size:14px; font-weight:700; line-height:1.35; text-align:center; cursor:pointer; transition:background .12s; text-decoration:none; -webkit-tap-highlight-color:transparent; }
   .more-qr-grid .mq-btn:hover { background:#fff4f4; }
   .more-qr-grid .mq-btn .mq-sub { display:block; font-size:11px; font-weight:400; line-height:1.3; }
   /* 天猫2元红包 + 1.81秒杀入口 独立卡 */
@@ -72,7 +72,7 @@
   #tmallCard .tm-black:hover { background:#222; }
   /* 自封袋40万-60万玩法卡（更多任务码卡与天猫独立卡之间） */
   #bagCard .bag-row { display:flex; justify-content:center; }
-  #bagCard .bag-btn { flex:0 1 46%; min-height:58px; padding:10px 3px; border:1px solid #e63946; border-radius:9px; background:#fff; color:#e63946; font-family:inherit; font-size:15px; font-weight:700; cursor:pointer; transition:background .12s; }
+  #bagCard .bag-btn { flex:0 1 46%; min-height:58px; padding:10px 3px; border:1px solid #e63946; border-radius:9px; background:#fff; color:#e63946; font-family:inherit; font-size:15px; font-weight:700; cursor:pointer; transition:background .12s; text-decoration:none; -webkit-tap-highlight-color:transparent; }
   #bagCard .bag-btn:hover { background:#fff4f4; }
   #bagCard .bag-tips { margin-top:10px; color:#555; font-size:12px; line-height:1.75; }
   #bagCard .bag-tips p { margin:0; }
@@ -419,31 +419,31 @@
   </section>
   </div>
 
-  <!-- 更多任务码：11 个按钮，点击弹层出码（文案在脚本 ITEMS 14~24） -->
+  <!-- 更多任务码：11 个按钮，点击直接跳转各自淘宝链接（iOS 转 taobao:// scheme，文案在脚本 ITEMS 14~24） -->
   <div class="card hb-grid-card" id="moreQrCard">
     <div class="more-qr-grid">
-      <button class="mq-btn lt-btn" type="button" data-lt="14">丰收-20万<br>（5次）</button>
-      <button class="mq-btn lt-btn" type="button" data-lt="15">秒杀<br>5.7W/1次</button>
-      <button class="mq-btn lt-btn" type="button" data-lt="16">秒杀<br>5.3W/1次</button>
-      <button class="mq-btn lt-btn" type="button" data-lt="17">秒杀5.1-<br>4.3W/1次</button>
-      <button class="mq-btn lt-btn" type="button" data-lt="18">①搜索<br>10万10次<span class="mq-sub">可过点淘</span></button>
-      <button class="mq-btn lt-btn" type="button" data-lt="19">②搜索<br>10万10次</button>
+      <a class="mq-btn mq-link" href="javascript:void(0)" data-lt="14">丰收-20万<br>（5次）</a>
+      <a class="mq-btn mq-link" href="javascript:void(0)" data-lt="15">秒杀<br>5.7W/1次</a>
+      <a class="mq-btn mq-link" href="javascript:void(0)" data-lt="16">秒杀<br>5.3W/1次</a>
+      <a class="mq-btn mq-link" href="javascript:void(0)" data-lt="17">秒杀5.1-<br>4.3W/1次</a>
+      <a class="mq-btn mq-link" href="javascript:void(0)" data-lt="18">①搜索<br>10万10次<span class="mq-sub">可过点淘</span></a>
+      <a class="mq-btn mq-link" href="javascript:void(0)" data-lt="19">②搜索<br>10万10次</a>
       <div class="mq-center-row">
-        <button class="mq-btn lt-btn" type="button" data-lt="20">搜索5万<br>5次</button>
-        <button class="mq-btn lt-btn" type="button" data-lt="21">3万3次</button>
+        <a class="mq-btn mq-link" href="javascript:void(0)" data-lt="20">搜索5万<br>5次</a>
+        <a class="mq-btn mq-link" href="javascript:void(0)" data-lt="21">3万3次</a>
       </div>
       <div class="mq-note">低价随机刷(凌晨好刷)</div>
-      <button class="mq-btn lt-btn" type="button" data-lt="22">猫卡<br>10万10次</button>
-      <button class="mq-btn lt-btn" type="button" data-lt="23">猫卡<br>10万10次</button>
-      <button class="mq-btn lt-btn" type="button" data-lt="24">E卡<br>10万10次</button>
+      <a class="mq-btn mq-link" href="javascript:void(0)" data-lt="22">猫卡<br>10万10次</a>
+      <a class="mq-btn mq-link" href="javascript:void(0)" data-lt="23">猫卡<br>10万10次</a>
+      <a class="mq-btn mq-link" href="javascript:void(0)" data-lt="24">E卡<br>10万10次</a>
     </div>
   </div>
 
-  <!-- 自封袋40万-60万玩法：单个弹码按钮 + 玩法说明（ITEMS 28） -->
+  <!-- 自封袋40万-60万玩法：单个跳转按钮 + 玩法说明（ITEMS 28） -->
   <div class="card" id="bagCard">
     <div class="label qr-label">自封袋40万-60万玩法</div>
     <div class="bag-row">
-      <button class="bag-btn lt-btn" type="button" data-lt="28">自封袋10万</button>
+      <a class="bag-btn bag-link" href="javascript:void(0)" data-lt="28">自封袋10万</a>
     </div>
     <div class="bag-tips">
       <p>①自封袋10万入口，找到0.51商品（自封袋店铺：浙江名科沪杭自封袋批发王企业店）</p>
@@ -4032,6 +4032,19 @@ window.TBParse = (function(){
       openBox(isNaN(n) ? 0 : n);
     });
   }
+
+  // 更多任务码卡 11 按钮 + 自封袋卡 1 按钮：点击直接跳各自 ITEMS 链接
+  // iOS：把 https 换成 taobao:// scheme 唤起 App 并直达；安卓/其他保留 https（App Links）
+  var jumpLinks = document.querySelectorAll('#moreQrCard a.mq-link, #bagCard a.bag-link');
+  var jumpIOS = /iPad|iPhone|iPod/.test(navigator.userAgent)
+    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  for (var j = 0; j < jumpLinks.length; j++){
+    var idx = parseInt(jumpLinks[j].getAttribute('data-lt'), 10);
+    var dst = (ITEMS[idx] && ITEMS[idx].url) || 'javascript:void(0)';
+    if (jumpIOS) dst = dst.replace(/^https?:\/\//i, 'taobao://');
+    jumpLinks[j].setAttribute('href', dst);
+  }
+
   if (closeBtn) closeBtn.addEventListener('click', closeBox);
   if (mask) mask.addEventListener('click', function(e){ if (e.target === mask) closeBox(); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeBox(); });
