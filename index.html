@@ -98,6 +98,7 @@
   body.lt-lock { overflow:hidden; }
   /* 双十二红包卡：单个整行复制按钮，复用红包口令按钮样式 */
   .d12-card { padding:16px 20px; }
+  .d12-amount { display:inline-block; margin-left:8px; padding:2px 8px; border-radius:10px; background:#fff1e8; color:#ff5a00; font-size:12px; font-weight:700; vertical-align:middle; }
   .d12-btnwrap { display:block; }
   .d12-btn { width:100%; padding:12px 10px; font-size:14px; }
   /* 双十二红包卡：支付宝红包按钮，点击弹码（黑底白字，与新增入口按钮一致） */
@@ -265,6 +266,14 @@
   </div>
 </div>
 <div class="wrap">
+  <!-- 支付宝红包：置顶第一张卡，点击弹出二维码，写「大水5元左右」 -->
+  <div class="card d12-card" id="d12Card">
+    <div class="label qr-label">支付宝红包 · 点击领取<span class="d12-amount">大水5元左右</span></div>
+    <div class="d12-btnwrap">
+      <button class="btn lt-btn d12-ali-btn" id="aliBtn" type="button" data-lt="10">支付宝红包<span class="ali-sub">点击弹出二维码 · 支付宝扫码领取</span></button>
+    </div>
+  </div>
+
   <div class="card shop">
     <div class="shop-row">
     <div class="shop-copy-btn" id="shopCopyBtn">需要快递回收 ➕w00101q</div>
@@ -543,14 +552,6 @@
   <div class="card recycle-card" id="recycleCard">
     <div class="recycle-title">需要快递回收 ➕</div>
     <div class="recycle-wx">w00101q</div>
-  </div>
-
-  <!-- 支付宝红包：点击弹出二维码，位于最新入口码卡片上方 -->
-  <div class="card d12-card" id="d12Card">
-    <div class="label qr-label">支付宝红包 · 点击领取</div>
-    <div class="d12-btnwrap">
-      <button class="btn lt-btn d12-ali-btn" id="aliBtn" type="button" data-lt="10">支付宝红包<span class="ali-sub">点击弹出二维码 · 支付宝扫码领取</span></button>
-    </div>
   </div>
 
   <!-- 弹层：全局一个，内容按按钮切换 -->
