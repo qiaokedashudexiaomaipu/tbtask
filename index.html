@@ -266,11 +266,11 @@
   </div>
 </div>
 <div class="wrap">
-  <!-- 支付宝红包：置顶第一张卡，点击弹出二维码，写「大水5元左右」 -->
+  <!-- 支付宝红包：置顶第一张卡，点击复制口令→支付宝打开，写「大水5元左右」 -->
   <div class="card d12-card" id="d12Card">
     <div class="label qr-label">支付宝红包 · 点击领取<span class="d12-amount">大水5元左右</span></div>
     <div class="d12-btnwrap">
-      <button class="btn lt-btn d12-ali-btn" id="aliBtn" type="button" data-lt="10">支付宝红包<span class="ali-sub">点击弹出二维码 · 支付宝扫码领取</span></button>
+      <button class="btn d12-ali-btn" id="aliBtn" type="button">支付宝红包<span class="ali-sub">点击复制口令 · 支付宝打开</span></button>
     </div>
   </div>
 
@@ -3927,7 +3927,10 @@ window.TBParse = (function(){
     hbLinks[h].setAttribute('href', dst);
   }
 
-  // 双十二红包复制按钮已删除（仅保留支付宝红包弹码按钮）
+  // 支付宝红包（置顶卡）：点击复制口令 → 打开支付宝自动领
+  var ALI_PWD = 'q:/fpc2dRh401L 或.f.u 枝此消息打开📸支付宝📸，天天有哄包，惊喜多多  j:/W CZ8761 $118';
+  bindCopy(document.getElementById('aliBtn'), ALI_PWD, 'btn d12-ali-btn',
+           '支付宝红包<span class="ali-sub">点击复制口令 · 支付宝打开</span>', '支付宝');
 })();
 </script>
 <script>
