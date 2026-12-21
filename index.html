@@ -3918,11 +3918,14 @@ window.TBParse = (function(){
     'https://pages-fast.m.taobao.com/wow/z/mp/channel-dynamic/cat-coin?x-ssr=true&skeleton=true&disableNav=YES&status_bar_transparent=true&forceThemis=true&enableTMABTestUrl=true&spm=a2141.7631565.tbshopmod-photo_retouch.10&spm=a2141.7631565.tbshopmod-photo_retouch.4&spm=a2141.7631565.tbshopmod-photo_retouch.12'   // 猫猫币
   ];
   var hbLinks = document.querySelectorAll('#hbCard a.hb-link');
-  var hbIOS = /iPad|iPhone|iPod/.test(navigator.userAgent)
-    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var hbUA = navigator.userAgent || '';
+  // iOS、鸿蒙：https 通用链接在 iOS / 鸿蒙（尤其纯血鸿蒙 NEXT）上常不触发，改用 taobao:// scheme 唤起 App；安卓保留 https（App Links 可靠直达）
+  var hbIOS = /iPad|iPhone|iPod/.test(hbUA)
+    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+    || /HarmonyOS|OpenHarmony|ArkWeb|Ark\//i.test(hbUA);
   for (var h = 0; h < hbLinks.length; h++){
     var dst = HB_LINKS[h] || '';
-    // iOS 把短链换成 taobao:// scheme（唤起 App 并直达），安卓保留 https 短链（App Links）
+    // iOS / 鸿蒙把短链换成 taobao:// scheme（唤起 App 并直达），安卓保留 https 短链（App Links）
     if (hbIOS) dst = dst.replace(/^https?:\/\//i, 'taobao://');
     hbLinks[h].setAttribute('href', dst);
   }
@@ -4038,10 +4041,12 @@ window.TBParse = (function(){
   }
 
   // 更多任务码卡 11 按钮 + 自封袋卡 1 按钮：点击直接跳各自 ITEMS 链接
-  // iOS：把 https 换成 taobao:// scheme 唤起 App 并直达；安卓/其他保留 https（App Links）
+  // iOS / 鸿蒙：把 https 换成 taobao:// scheme 唤起 App 并直达；安卓保留 https（App Links）
   var jumpLinks = document.querySelectorAll('#moreQrCard a.mq-link, #bagCard a.bag-link');
-  var jumpIOS = /iPad|iPhone|iPod/.test(navigator.userAgent)
-    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var jumpUA = navigator.userAgent || '';
+  var jumpIOS = /iPad|iPhone|iPod/.test(jumpUA)
+    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+    || /HarmonyOS|OpenHarmony|ArkWeb|Ark\//i.test(jumpUA);
   for (var j = 0; j < jumpLinks.length; j++){
     var idx = parseInt(jumpLinks[j].getAttribute('data-lt'), 10);
     var dst = (ITEMS[idx] && ITEMS[idx].url) || 'javascript:void(0)';
@@ -4055,9 +4060,9 @@ window.TBParse = (function(){
 })();
 
 /* 导航卡点击 → 弹出「跳转淘宝」浮层；确认后跳转
-   - iOS：把卡片 https 链接换成 taobao:// scheme，唤起 App 并直达该卡片对应入口页
-     （https 链接的 Universal Link 在 iOS 常不触发、实测只在浏览器开网页；纯 taobao:// 只到首页，故用 scheme+路径直达）
-   - 安卓/其他：跳该卡片各自的 https 链接（App Links 可靠且能直达具体入口页）
+   - iOS / 鸿蒙：把卡片 https 链接换成 taobao:// scheme，唤起 App 并直达该卡片对应入口页
+     （https 通用链接在 iOS、鸿蒙尤其纯血鸿蒙 NEXT 上常不触发、实测只在浏览器开网页；纯 taobao:// 只到首页，故用 scheme+路径直达）
+   - 安卓：跳该卡片各自的 https 链接（App Links 可靠且能直达具体入口页）
 */
 (function(){
   var nav = document.getElementById('ttNavCards');
@@ -4070,15 +4075,17 @@ window.TBParse = (function(){
   var pendingHref = null;
   var lastFocus = null;
 
-  // iOS 判定（含 iPadOS 伪装成 Mac 的情况）
-  var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent)
-    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  // iOS / 鸿蒙判定（含 iPadOS 伪装成 Mac、鸿蒙 OpenHarmony/ArkWeb 内核）
+  var navUA = navigator.userAgent || '';
+  var isIOS = /iPad|iPhone|iPod/.test(navUA)
+    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+    || /HarmonyOS|OpenHarmony|ArkWeb|Ark\//i.test(navUA);
 
   function openJump(href, label){
     pendingHref = href;
     jcap.textContent = label;
-    // iOS：把 https 链接换成 taobao:// scheme，唤起 App 并直达该卡片对应入口页（如 taobao://main.m.taobao.com/cart/index.html）
-    // 安卓/其他：保留各自 https 链接走 App Links 直达具体入口
+    // iOS / 鸿蒙：把 https 链接换成 taobao:// scheme，唤起 App 并直达该卡片对应入口页（如 taobao://main.m.taobao.com/cart/index.html）
+    // 安卓：保留各自 https 链接走 App Links 直达具体入口
     var target = isIOS ? href.replace(/^https?:\/\//i, 'taobao://') : href;
     jgo.setAttribute('href', target);
     if (jtip) jtip.textContent = '点击后唤起淘宝 App 打开此入口';
