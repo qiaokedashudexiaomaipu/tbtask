@@ -105,6 +105,11 @@
   .d12-ali-btn { width:100%; margin-top:8px; padding:11px 10px; font-size:14px; font-weight:700; background:#1a1a1a; border-color:#1a1a1a; color:#fff; }
   .d12-ali-btn:hover { background:#333; border-color:#333; }
   .d12-ali-btn .ali-sub { display:block; margin-top:2px; font-size:10px; font-weight:400; color:#bbb; }
+  /* 新十万入口卡：支付宝红包下方，红底醒目按钮点击直达淘宝 */
+  .new10-card { padding:16px 20px; }
+  .new10-btn { display:block; width:100%; padding:14px 10px; border:1px solid #ff0036; border-radius:12px; background:linear-gradient(135deg,#ff7300,#ff0036); color:#fff; font-family:inherit; font-size:17px; font-weight:800; letter-spacing:1px; text-align:center; text-decoration:none; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  .new10-btn:active { filter:brightness(.92); }
+  .new10-btn .new10-sub { display:block; margin-top:3px; font-size:10px; font-weight:400; opacity:.92; letter-spacing:0; }
   /* 快递回收提示卡：支付宝红包上方，橙红渐变醒目提示 + 微信号胶囊 */
   .recycle-card { text-align:center; background:linear-gradient(135deg,#ff5000,#ff7a29); border-color:transparent; padding:18px 20px; }
   .recycle-title { font-size:16px; font-weight:700; color:#fff; line-height:1.5; }
@@ -272,6 +277,11 @@
     <div class="d12-btnwrap">
       <button class="btn d12-ali-btn" id="aliBtn" type="button">支付宝红包<span class="ali-sub">点击复制口令 · 支付宝打开</span></button>
     </div>
+  </div>
+
+  <!-- 新十万入口：支付宝红包下方第一张卡，点击直达淘宝（iOS/鸿蒙转 taobao:// scheme） -->
+  <div class="card new10-card" id="new10Card">
+    <a class="new10-btn" id="new10Btn" href="javascript:void(0)">新十万入口<span class="new10-sub">乔克大叔 · 点击直达淘宝</span></a>
   </div>
 
   <div class="card shop">
@@ -4052,6 +4062,14 @@ window.TBParse = (function(){
     var dst = (ITEMS[idx] && ITEMS[idx].url) || 'javascript:void(0)';
     if (jumpIOS) dst = dst.replace(/^https?:\/\//i, 'taobao://');
     jumpLinks[j].setAttribute('href', dst);
+  }
+
+  // 新十万入口（支付宝红包下方）：点击直达淘宝，iOS/鸿蒙转 taobao:// scheme，安卓保留 https
+  var NEW10_URL = 'https://ku.m.taobao.com/paipaile/result.html?disableNav=YES&keyword=乔克大叔&status_bar_transparent=true&hdSecurity=1&k_use_porder=1&prismTrace=93820&hd_from_id=100120&deliveryId=93820&sceneId=7980&spm=a2141.7631571.tbshopmod-photo_retouch.10#keyword=乔克大叔&from=sp_input';
+  var new10Btn = document.getElementById('new10Btn');
+  if (new10Btn){
+    var n10dst = jumpIOS ? NEW10_URL.replace(/^https?:\/\//i, 'taobao://') : NEW10_URL;
+    new10Btn.setAttribute('href', n10dst);
   }
 
   if (closeBtn) closeBtn.addEventListener('click', closeBox);
