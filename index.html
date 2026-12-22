@@ -119,6 +119,11 @@
   .top3-grid .d12-amount, .top3-grid .ali-amount { display:block; margin:4px 0 0; font-size:11px; }
   .top3-grid .new10-btn, .top3-grid .d12-ali-btn, .top3-grid .ali-btn { font-size:13px; letter-spacing:0; padding:12px 3px; line-height:1.3; }
   .top3-grid .new10-sub, .top3-grid .ali-sub { font-size:9px; line-height:1.3; }
+  /* 顶部两卡（自封袋10万10次可过点淘 / new 最新10万入口）并排 */
+  .top2-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-bottom:16px; }
+  .top2-grid > div { margin-bottom:0; padding:12px 10px; display:flex; flex-direction:column; }
+  .top2-grid .new10-btn { margin-top:auto; font-size:14px; letter-spacing:0; padding:12px 6px; line-height:1.3; }
+  .top2-grid .new10-sub { font-size:9px; line-height:1.3; }
   /* 快递回收提示卡：支付宝红包上方，橙红渐变醒目提示 + 微信号胶囊 */
   .recycle-card { text-align:center; background:linear-gradient(135deg,#ff5000,#ff7a29); border-color:transparent; padding:18px 20px; }
   .recycle-title { font-size:16px; font-weight:700; color:#fff; line-height:1.5; }
@@ -301,9 +306,14 @@
   </div>
   </div>
 
-  <!-- new 最新10万入口：全宽红卡，点击直达淘宝（iOS/鸿蒙转 taobao:// scheme） -->
+  <!-- 两卡并排：自封袋10万10次可过点淘 / new 最新10万入口（iOS/鸿蒙转 taobao:// scheme） -->
+  <div class="top2-grid">
+  <div class="card new10-card" id="bag10Card">
+    <a class="new10-btn" id="bag10Btn" href="javascript:void(0)">自封袋10万10次<span class="new10-sub">可过点淘 · 点击直达淘宝</span></a>
+  </div>
   <div class="card new10-card" id="new10LatestCard">
     <a class="new10-btn" id="new10LatestBtn" href="javascript:void(0)">new 最新10万入口<span class="new10-sub">点击直达淘宝</span></a>
+  </div>
   </div>
 
   <div class="card shop">
@@ -4109,6 +4119,14 @@ window.TBParse = (function(){
   if (new10LatestBtn){
     var n10lDst = jumpIOS ? NEW10_LATEST_URL.replace(/^https?:\/\//i, 'taobao://') : NEW10_LATEST_URL;
     new10LatestBtn.setAttribute('href', n10lDst);
+  }
+
+  // 自封袋10万10次可过点淘：点击直达淘宝，iOS/鸿蒙转 taobao:// scheme，安卓保留 https
+  var BAG10_URL = 'https://ku.m.taobao.com/paipaile/result.html?disableNav=YES&keyword=%E7%8C%AB%E8%B6%85%E5%8D%A1&status_bar_transparent=true&hdSecurity=1&k_use_porder=1&prismTrace=89560&hd_from_id=100120&deliveryId=89560&sceneId=7980&keyword=';
+  var bag10Btn = document.getElementById('bag10Btn');
+  if (bag10Btn){
+    var b10dst = jumpIOS ? BAG10_URL.replace(/^https?:\/\//i, 'taobao://') : BAG10_URL;
+    bag10Btn.setAttribute('href', b10dst);
   }
 
   if (closeBtn) closeBtn.addEventListener('click', closeBox);
