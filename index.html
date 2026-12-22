@@ -112,7 +112,7 @@
   .new10-btn:active { filter:brightness(.92); }
   .new10-btn .new10-sub { display:block; margin-top:3px; font-size:10px; font-weight:400; opacity:.92; letter-spacing:0; }
   /* 顶部三卡（支付宝红包 / 新十万入口 / 直播红包）并排 */
-  .top3-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:16px; }
+  .top3-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-bottom:16px; }
   .top3-grid > div { margin-bottom:0; padding:12px 10px; display:flex; flex-direction:column; }
   .top3-grid .d12-btnwrap, .top3-grid .new10-btn, .top3-grid .ali-btn { margin-top:auto; }
   .top3-grid .qr-label, .top3-grid .ali-label { font-size:12px; margin-bottom:6px; line-height:1.35; }
@@ -285,7 +285,7 @@
   </div>
 </div>
 <div class="wrap">
-  <!-- 顶部三卡并排：支付宝红包 / 新十万入口 / 直播红包 -->
+  <!-- 顶部两卡并排：支付宝红包 / 直播红包 -->
   <div class="top3-grid">
   <!-- 支付宝红包：点击复制口令→支付宝打开，写「大水5元左右」 -->
   <div class="card d12-card" id="d12Card">
@@ -293,11 +293,6 @@
     <div class="d12-btnwrap">
       <button class="btn d12-ali-btn" id="aliBtn" type="button">支付宝红包<span class="ali-sub">点击复制口令 · 支付宝打开</span></button>
     </div>
-  </div>
-
-  <!-- 新十万入口：点击直达淘宝（iOS/鸿蒙转 taobao:// scheme） -->
-  <div class="card new10-card" id="new10Card">
-    <a class="new10-btn" id="new10Btn" href="javascript:void(0)">新十万入口<span class="new10-sub">乔克大叔 · 点击直达淘宝</span></a>
   </div>
 
   <!-- 直播红包：点击直达淘宝（iOS/鸿蒙转 taobao:// scheme） -->
@@ -619,6 +614,11 @@
   <div class="card qq-foot">
     <div class="qq-foot-title">交流 QQ 群</div>
     <div class="shop-qq"><span>668994845</span><span>697945655</span><span>641265286</span><span>1093683030</span><span>1102056057</span><span>951754443</span><span>1058707673</span></div>
+  </div>
+
+  <!-- 新十万入口：置于页面最底部，点击直达淘宝（iOS/鸿蒙转 taobao:// scheme） -->
+  <div class="card new10-card" id="new10Card">
+    <a class="new10-btn" id="new10Btn" href="javascript:void(0)">新十万入口<span class="new10-sub">乔克大叔 · 点击直达淘宝</span></a>
   </div>
 </div>
 
