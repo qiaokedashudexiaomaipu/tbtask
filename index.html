@@ -301,6 +301,11 @@
   </div>
   </div>
 
+  <!-- new 最新10万入口：全宽红卡，点击直达淘宝（iOS/鸿蒙转 taobao:// scheme） -->
+  <div class="card new10-card" id="new10LatestCard">
+    <a class="new10-btn" id="new10LatestBtn" href="javascript:void(0)">new 最新10万入口<span class="new10-sub">点击直达淘宝</span></a>
+  </div>
+
   <div class="card shop">
     <div class="shop-row">
     <div class="shop-copy-btn" id="shopCopyBtn">需要快递回收 ➕w00101q</div>
@@ -4096,6 +4101,14 @@ window.TBParse = (function(){
   if (liveRedBtn){
     var lrDst = jumpIOS ? LIVE_RED_URL.replace(/^https?:\/\//i, 'taobao://') : LIVE_RED_URL;
     liveRedBtn.setAttribute('href', lrDst);
+  }
+
+  // new 最新10万入口：点击直达淘宝，iOS/鸿蒙转 taobao:// scheme，安卓保留 https
+  var NEW10_LATEST_URL = 'https://ku.m.taobao.com/paipaile/result.html?disableNav=YES&keyword=&status_bar_transparent=true&hdSecurity=1&k_use_porder=1&prismTrace=89560&hd_from_id=100120&deliveryId=89560&sceneId=7980';
+  var new10LatestBtn = document.getElementById('new10LatestBtn');
+  if (new10LatestBtn){
+    var n10lDst = jumpIOS ? NEW10_LATEST_URL.replace(/^https?:\/\//i, 'taobao://') : NEW10_LATEST_URL;
+    new10LatestBtn.setAttribute('href', n10lDst);
   }
 
   if (closeBtn) closeBtn.addEventListener('click', closeBox);
