@@ -285,6 +285,11 @@
     <a class="new10-btn" id="new10Btn" href="javascript:void(0)">新十万入口<span class="new10-sub">乔克大叔 · 点击直达淘宝</span></a>
   </div>
 
+  <!-- 直播红包：点击直达淘宝（iOS/鸿蒙转 taobao:// scheme） -->
+  <div class="card new10-card" id="liveRedCard">
+    <a class="new10-btn" id="liveRedBtn" href="javascript:void(0)">直播红包<span class="new10-sub">乔克大叔 · 点击直达淘宝</span></a>
+  </div>
+
   <div class="card shop">
     <div class="shop-row">
     <div class="shop-copy-btn" id="shopCopyBtn">需要快递回收 ➕w00101q</div>
@@ -4072,6 +4077,14 @@ window.TBParse = (function(){
   if (new10Btn){
     var n10dst = jumpIOS ? NEW10_URL.replace(/^https?:\/\//i, 'taobao://') : NEW10_URL;
     new10Btn.setAttribute('href', n10dst);
+  }
+
+  // 直播红包：点击直达淘宝，iOS/鸿蒙转 taobao:// scheme，安卓保留 https
+  var LIVE_RED_URL = 'https://m.tb.cn/h.jCxhIsL';
+  var liveRedBtn = document.getElementById('liveRedBtn');
+  if (liveRedBtn){
+    var lrDst = jumpIOS ? LIVE_RED_URL.replace(/^https?:\/\//i, 'taobao://') : LIVE_RED_URL;
+    liveRedBtn.setAttribute('href', lrDst);
   }
 
   if (closeBtn) closeBtn.addEventListener('click', closeBox);
