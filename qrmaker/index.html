@@ -3036,30 +3036,22 @@ else initAliCopy();
     clearTimeout(toast._t); toast._t=setTimeout(function(){ t.classList.remove("show"); },2200);
   }
   function ua(){ return navigator.userAgent||""; }
-  function isMobile(){ return /Android|iPhone|iPad|iPod|Mobile|HarmonyOS|OpenHarmony|ArkWeb|Harmony|HUAWEI|HONOR/i.test(ua()); }
-  function isHarmony(){ return /HarmonyOS|OpenHarmony|ArkWeb|Harmony/i.test(ua()); }
-  function isIosOrHarmony(){
-    var u=ua();
-    return /iPad|iPhone|iPod/.test(u)
-      || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1)
-      || /HarmonyOS|OpenHarmony|ArkWeb|Harmony/i.test(u);
-  }
-  // 三端统一唤端：iOS / 鸿蒙用淘宝官方 tbopen 深链唤起 App 并直达；安卓 / 桌面保留 https（App Links）
-  // 微信内置浏览器屏蔽一切 scheme，退回 https 让微信打开 H5 落地页
+  function isMobile(){ return /Android|iPhone|iPad|iPod|Mobile|HarmonyOS|OpenHarmony|ArkWeb|Harmony|HUAWEI|HONOR/i.test(ua()) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1); }
+  // https 优先 + 官方 tbopen 深链兜底：toAppUrl 只做淘宝系域名的官方深链封装（供兜底用）
+  window.__toAppUrl = toAppUrl;
   function toAppUrl(raw){
     var v=String(raw||"").trim(); if(!v) return "";
     if(v.indexOf("taobao://")===0 || v.indexOf("tmall://")===0) return v;
     if(v.indexOf("http://")!==0 && v.indexOf("https://")!==0) return v;
-    if(/MicroMessenger/i.test(ua())) return v;
-    if(!isIosOrHarmony()) return v;
     try{
       var u=new URL(v), h=u.hostname.toLowerCase();
       var ok = h==="taobao.com"||h.slice(-11)===".taobao.com"||h==="tmall.com"||h.slice(-10)===".tmall.com"||h==="tb.cn"||h.slice(-6)===".tb.cn";
       return ok ? ("taobao://m.taobao.com/tbopen/index.html?h5Url="+encodeURIComponent(v)) : v;
     }catch(e){ return v; }
   }
-  // 真实 <a href> 由用户点击触发（iOS 仅认用户直接点击 <a href> 才唤起 App），
-  // 不再用 window.location.href 拦截 + 定时回退（会打断唤起）；桌面/安卓开新标签
+  // 真实 <a href> 一律原始 https：桌面可新标签/复制、微信打开 H5 落地页、
+  // 安卓 App Links / iOS Universal Links / 鸿蒙 App Linking 优先唤起 App 并直达。
+  // 移动端（非微信）点击时先走 https；若约 1.2s 后页面仍在前台（未能唤起 App），兜底官方 tbopen 深链。
   function applyNav(a, raw){
     var origin=String(raw||"").trim();
     if(!origin){
@@ -3067,9 +3059,22 @@ else initAliCopy();
       a.addEventListener("click",function(e){ e.preventDefault(); toast("该入口尚未配置链接，可在管理后台填写"); });
       return;
     }
-    var dst=toAppUrl(origin);
-    a.href=dst; a.rel="noopener noreferrer";
-    if(dst===origin){ a.target="_blank"; } else { a.removeAttribute("target"); }
+    a.href=origin; a.target="_blank"; a.rel="noopener noreferrer";
+    a.addEventListener("click",function(e){
+      if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0) return;
+      if(/MicroMessenger/i.test(ua())) return;   // 微信内 scheme 被屏蔽，走原生 https 打开 H5
+      if(!isMobile()) return;                    // 桌面走原生 https（新标签/复制）
+      var deep=toAppUrl(origin);
+      if(deep===origin) return;                  // 非淘宝系原样跳转
+      e.preventDefault();
+      var started=Date.now();
+      try{ window.location.href=origin; }catch(err){}
+      setTimeout(function(){
+        if(Date.now()-started<2500 && !document.hidden){
+          try{ window.location.href=deep; }catch(err){}
+        }
+      },1200);
+    });
   }
 
   /* ===== 前台渲染 ===== */
