@@ -270,6 +270,31 @@
   .addhome-close:hover { background:#f3f4f6; color:#374151; }
 
 </style>
+<script>
+/* 三端统一唤端：iOS / 鸿蒙用淘宝官方 tbopen 深链（taobao://m.taobao.com/tbopen/index.html?h5Url=<原链接>）
+   唤起 App 并直达对应页；安卓 / 桌面保留原始 https（App Links 直达，未装 App 降级网页）。
+   - 仅对淘宝系域名封装，支付宝等其它域名原样返回
+   - 微信内置浏览器屏蔽一切 scheme，退回原始 https 让微信打开 H5 落地页（避免点了没反应）
+   - 全部走真实 <a href> 由用户点击触发，故 iOS 可正常唤起 */
+window.__tbHref = function(url){
+  var u = String(url || '').trim();
+  if (!/^https?:\/\//i.test(u)) return u;   // 已是 scheme / javascript:void(0) 等，原样返回
+  var ua = navigator.userAgent || '';
+  if (/MicroMessenger/i.test(ua)) return u; // 微信内 scheme 被屏蔽，退回 https
+  var ios = /iPad|iPhone|iPod/.test(ua)
+    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var harmony = /HarmonyOS|OpenHarmony|ArkWeb|Ark\//i.test(ua);
+  if (!ios && !harmony) return u;           // 安卓 / 桌面：保留 https App Links
+  try {
+    var h = new URL(u).hostname.toLowerCase();
+    var ok = h === 'taobao.com' || h.slice(-11) === '.taobao.com'
+          || h === 'tmall.com'  || h.slice(-10) === '.tmall.com'
+          || h === 'tb.cn'      || h.slice(-6) === '.tb.cn';
+    if (!ok) return u;                       // 非淘宝系（如支付宝）原样返回
+  } catch (e) {}
+  return 'taobao://m.taobao.com/tbopen/index.html?h5Url=' + encodeURIComponent(u);
+};
+</script>
 </head>
 <body>
 <!-- 添加到桌面：页面右上角悬浮按钮 + 指引浮层 -->
@@ -3961,16 +3986,8 @@ window.TBParse = (function(){
     'https://pages-fast.m.taobao.com/wow/z/mp/channel-dynamic/cat-coin?x-ssr=true&skeleton=true&disableNav=YES&status_bar_transparent=true&forceThemis=true&enableTMABTestUrl=true&spm=a2141.7631565.tbshopmod-photo_retouch.10&spm=a2141.7631565.tbshopmod-photo_retouch.4&spm=a2141.7631565.tbshopmod-photo_retouch.12'   // 猫猫币
   ];
   var hbLinks = document.querySelectorAll('#hbCard a.hb-link');
-  var hbUA = navigator.userAgent || '';
-  // iOS、鸿蒙：https 通用链接在 iOS / 鸿蒙（尤其纯血鸿蒙 NEXT）上常不触发，改用 taobao:// scheme 唤起 App；安卓保留 https（App Links 可靠直达）
-  var hbIOS = /iPad|iPhone|iPod/.test(hbUA)
-    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
-    || /HarmonyOS|OpenHarmony|ArkWeb|Ark\//i.test(hbUA);
   for (var h = 0; h < hbLinks.length; h++){
-    var dst = HB_LINKS[h] || '';
-    // iOS / 鸿蒙把短链换成 taobao:// scheme（唤起 App 并直达），安卓保留 https 短链（App Links）
-    if (hbIOS) dst = dst.replace(/^https?:\/\//i, 'taobao://');
-    hbLinks[h].setAttribute('href', dst);
+    hbLinks[h].setAttribute('href', window.__tbHref(HB_LINKS[h] || ''));
   }
 
   // 支付宝红包（置顶卡）：点击复制口令 → 打开支付宝自动领
@@ -4083,60 +4100,40 @@ window.TBParse = (function(){
     });
   }
 
-  // 更多任务码卡 11 按钮 + 自封袋卡 1 按钮：点击直接跳各自 ITEMS 链接
-  // iOS / 鸿蒙：把 https 换成 taobao:// scheme 唤起 App 并直达；安卓保留 https（App Links）
+  // 更多任务码卡 11 按钮 + 自封袋卡 1 按钮：点击直接跳各自 ITEMS 链接（三端统一 __tbHref）
   var jumpLinks = document.querySelectorAll('#moreQrCard a.mq-link, #bagCard a.bag-link');
-  var jumpUA = navigator.userAgent || '';
-  var jumpIOS = /iPad|iPhone|iPod/.test(jumpUA)
-    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
-    || /HarmonyOS|OpenHarmony|ArkWeb|Ark\//i.test(jumpUA);
   for (var j = 0; j < jumpLinks.length; j++){
     var idx = parseInt(jumpLinks[j].getAttribute('data-lt'), 10);
-    var dst = (ITEMS[idx] && ITEMS[idx].url) || 'javascript:void(0)';
-    if (jumpIOS) dst = dst.replace(/^https?:\/\//i, 'taobao://');
-    jumpLinks[j].setAttribute('href', dst);
+    jumpLinks[j].setAttribute('href', window.__tbHref((ITEMS[idx] && ITEMS[idx].url) || 'javascript:void(0)'));
   }
 
-  // 新十万入口（支付宝红包下方）：点击直达淘宝，iOS/鸿蒙转 taobao:// scheme，安卓保留 https
+  // 新十万入口（页面底部）：点击直达淘宝（三端统一 __tbHref）
   var NEW10_URL = 'https://ku.m.taobao.com/paipaile/result.html?disableNav=YES&keyword=乔克大叔&status_bar_transparent=true&hdSecurity=1&k_use_porder=1&prismTrace=93820&hd_from_id=100120&deliveryId=93820&sceneId=7980&spm=a2141.7631571.tbshopmod-photo_retouch.10#keyword=乔克大叔&from=sp_input';
   var new10Btn = document.getElementById('new10Btn');
-  if (new10Btn){
-    var n10dst = jumpIOS ? NEW10_URL.replace(/^https?:\/\//i, 'taobao://') : NEW10_URL;
-    new10Btn.setAttribute('href', n10dst);
-  }
+  if (new10Btn) new10Btn.setAttribute('href', window.__tbHref(NEW10_URL));
 
-  // 直播红包：点击直达淘宝，iOS/鸿蒙转 taobao:// scheme，安卓保留 https
+  // 直播红包：点击直达淘宝（三端统一 __tbHref）
   var LIVE_RED_URL = 'https://m.tb.cn/h.jCxhIsL';
   var liveRedBtn = document.getElementById('liveRedBtn');
-  if (liveRedBtn){
-    var lrDst = jumpIOS ? LIVE_RED_URL.replace(/^https?:\/\//i, 'taobao://') : LIVE_RED_URL;
-    liveRedBtn.setAttribute('href', lrDst);
-  }
+  if (liveRedBtn) liveRedBtn.setAttribute('href', window.__tbHref(LIVE_RED_URL));
 
-  // new 最新10万入口：点击直达淘宝，iOS/鸿蒙转 taobao:// scheme，安卓保留 https
+  // new 最新10万入口：点击直达淘宝（三端统一 __tbHref）
   var NEW10_LATEST_URL = 'https://ku.m.taobao.com/paipaile/result.html?disableNav=YES&keyword=&status_bar_transparent=true&hdSecurity=1&k_use_porder=1&prismTrace=89560&hd_from_id=100120&deliveryId=89560&sceneId=7980';
   var new10LatestBtn = document.getElementById('new10LatestBtn');
-  if (new10LatestBtn){
-    var n10lDst = jumpIOS ? NEW10_LATEST_URL.replace(/^https?:\/\//i, 'taobao://') : NEW10_LATEST_URL;
-    new10LatestBtn.setAttribute('href', n10lDst);
-  }
+  if (new10LatestBtn) new10LatestBtn.setAttribute('href', window.__tbHref(NEW10_LATEST_URL));
 
-  // 自封袋10万10次可过点淘：点击直达淘宝，iOS/鸿蒙转 taobao:// scheme，安卓保留 https
+  // 自封袋10万10次可过点淘：点击直达淘宝（三端统一 __tbHref）
   var BAG10_URL = 'https://ku.m.taobao.com/paipaile/result.html?disableNav=YES&keyword=%E7%8C%AB%E8%B6%85%E5%8D%A1&status_bar_transparent=true&hdSecurity=1&k_use_porder=1&prismTrace=89560&hd_from_id=100120&deliveryId=89560&sceneId=7980&keyword=';
   var bag10Btn = document.getElementById('bag10Btn');
-  if (bag10Btn){
-    var b10dst = jumpIOS ? BAG10_URL.replace(/^https?:\/\//i, 'taobao://') : BAG10_URL;
-    bag10Btn.setAttribute('href', b10dst);
-  }
+  if (bag10Btn) bag10Btn.setAttribute('href', window.__tbHref(BAG10_URL));
 
   if (closeBtn) closeBtn.addEventListener('click', closeBox);
   if (mask) mask.addEventListener('click', function(e){ if (e.target === mask) closeBox(); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeBox(); });
 })();
 
-/* 导航卡点击 → 弹出「跳转淘宝」浮层；确认后跳转
-   - iOS / 鸿蒙：把卡片 https 链接换成 taobao:// scheme，唤起 App 并直达该卡片对应入口页
-     （https 通用链接在 iOS、鸿蒙尤其纯血鸿蒙 NEXT 上常不触发、实测只在浏览器开网页；纯 taobao:// 只到首页，故用 scheme+路径直达）
+/* 导航卡点击 → 弹出「跳转淘宝」浮层；确认后跳转（三端统一 __tbHref）
+   - iOS / 鸿蒙：用淘宝官方 tbopen 深链唤起 App 并直达该卡片对应入口页
    - 安卓：跳该卡片各自的 https 链接（App Links 可靠且能直达具体入口页）
 */
 (function(){
@@ -4150,19 +4147,10 @@ window.TBParse = (function(){
   var pendingHref = null;
   var lastFocus = null;
 
-  // iOS / 鸿蒙判定（含 iPadOS 伪装成 Mac、鸿蒙 OpenHarmony/ArkWeb 内核）
-  var navUA = navigator.userAgent || '';
-  var isIOS = /iPad|iPhone|iPod/.test(navUA)
-    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
-    || /HarmonyOS|OpenHarmony|ArkWeb|Ark\//i.test(navUA);
-
   function openJump(href, label){
     pendingHref = href;
     jcap.textContent = label;
-    // iOS / 鸿蒙：把 https 链接换成 taobao:// scheme，唤起 App 并直达该卡片对应入口页（如 taobao://main.m.taobao.com/cart/index.html）
-    // 安卓：保留各自 https 链接走 App Links 直达具体入口
-    var target = isIOS ? href.replace(/^https?:\/\//i, 'taobao://') : href;
-    jgo.setAttribute('href', target);
+    jgo.setAttribute('href', window.__tbHref(href));
     if (jtip) jtip.textContent = '点击后唤起淘宝 App 打开此入口';
     lastFocus = document.activeElement;
     jmask.classList.add('show');
