@@ -97,6 +97,9 @@
   .jump-go { display:block; width:100%; padding:13px; border:0; border-radius:12px; background:linear-gradient(135deg,#ff7300,#ff0036); color:#fff; font-family:inherit; font-size:16px; font-weight:700; cursor:pointer; text-decoration:none; line-height:1.4; text-align:center; -webkit-tap-highlight-color:transparent; }
   .jump-go:active { filter:brightness(.94); }
   body.lt-lock { overflow:hidden; }
+  /* 点击跳转淘宝提示条 */
+  .tb-toast { position:fixed; left:50%; bottom:34px; transform:translateX(-50%); background:rgba(20,32,24,.94); color:#fff; font-size:13px; padding:10px 18px; border-radius:999px; z-index:10000; opacity:0; transition:opacity .2s; pointer-events:none; max-width:88vw; text-align:center; white-space:nowrap; }
+  .tb-toast.show { opacity:1; }
   /* 双十二红包卡：单个整行复制按钮，复用红包口令按钮样式 */
   .d12-card { padding:16px 20px; }
   .d12-amount { display:inline-block; margin-left:8px; padding:2px 8px; border-radius:10px; background:#fff1e8; color:#ff5a00; font-size:12px; font-weight:700; vertical-align:middle; }
@@ -271,13 +274,20 @@
 
 </style>
 <script>
-/* 三端统一唤端（https 优先 + 官方 tbopen 深链兜底）：
-   - 真实 <a href> 一律保留原始 https：桌面可新标签打开/复制链接，微信内打开 H5 落地页，
-     安卓 App Links / iOS Universal Links / 鸿蒙 App Linking 优先唤起 App 并直达，
-     任何机型点击至少有 https 响应（不会出现点了完全没反应）。
-   - 移动端点击时先走 https 通用链接唤起；若约 1.2s 后页面仍在前台（https 未能唤起 App），
-     兜底用淘宝官方 tbopen 深链 taobao://m.taobao.com/tbopen/index.html?h5Url=<原链接> 再唤起一次。
+/* 三端统一唤端（按钮保留原链接 + 点击弹出提示 + 官方 tbopen 深链直达）：
+   - 真实 <a href> 一律保留原始 https：桌面可新标签打开/复制链接，微信内打开 H5 落地页。
+   - 移动端（安卓/iOS/鸿蒙）非微信环境下点击淘宝系入口：弹出「正在跳转淘宝」提示，
+     同时直接用淘宝官方 tbopen 深链 taobao://m.taobao.com/tbopen/index.html?h5Url=<原链接>
+     唤起淘宝 App 并打开该原链接对应页面（一次到位，不再延时兜底）。
    - 仅对淘宝系域名封装深链，支付宝等其它域名原样返回；微信内 scheme 被屏蔽，只走 https。 */
+window.__tbToast = function(msg){
+  var t = document.getElementById('tbToast');
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window.__tbToast._t);
+  window.__tbToast._t = setTimeout(function(){ t.classList.remove('show'); }, 1800);
+};
 window.__tbHref = function(url){ return String(url || '').trim(); };
 window.__tbDeep = function(url){
   var u = String(url || '').trim();
@@ -291,22 +301,16 @@ window.__tbDeep = function(url){
   } catch (e) {}
   return 'taobao://m.taobao.com/tbopen/index.html?h5Url=' + encodeURIComponent(u);
 };
-/* 唤起执行体：先 https 优先，未唤起则官方深链兜底（可被测试 stub） */
+/* 唤起执行体：弹「正在跳转淘宝」提示 + 官方 tbopen 深链直达（可被测试 stub） */
 window.__tbLaunch = function(origin){
-  var started = Date.now();
-  try { window.location.href = origin; } catch (e) {}
-  setTimeout(function(){
-    if (Date.now() - started < 2500 && !document.hidden) {
-      var deep = window.__tbDeep(origin);
-      if (deep !== origin) { try { window.location.href = deep; } catch (e) {} }
-    }
-  }, 1200);
+  if (window.__tbToast) window.__tbToast('正在跳转淘宝…');
+  var deep = window.__tbDeep(origin);
+  try { window.location.href = deep; } catch (e) {}
 };
-/* 全局点击委托：移动端非微信的淘宝系 https 入口，走「https 优先 + 官方深链兜底」 */
+/* 全局点击委托：移动端非微信的淘宝系 https 入口，走「弹提示 + 官方深链直达」 */
 document.addEventListener('click', function(e){
   var a = e.target && e.target.closest && e.target.closest('a[href^="https://"]');
   if (!a) return;
-  if (a.closest('#ttNavCards')) return;     // 导航卡走浮层确认流程，不在此直接跳转
   if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
   var ua = navigator.userAgent || '';
   if (/MicroMessenger/i.test(ua)) return;    // 微信内 scheme 被屏蔽，走原生 https 打开 H5
@@ -321,6 +325,8 @@ document.addEventListener('click', function(e){
 </script>
 </head>
 <body>
+<!-- 点击入口 → 正在跳转淘宝提示条 -->
+<div class="tb-toast" id="tbToast" role="status" aria-live="polite"></div>
 <!-- 添加到桌面：页面右上角悬浮按钮 + 指引浮层 -->
 <button class="add-home-btn" id="addHomeBtn" type="button" aria-label="添加到桌面">
   <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>
@@ -4197,16 +4203,9 @@ window.TBParse = (function(){
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
-  // 事件委托：拦截导航卡内所有真实 http(s) 链接，教程占位（javascript:void(0)）不拦
-  nav.addEventListener('click', function(e){
-    var a = e.target.closest ? e.target.closest('a[href]') : null;
-    if (!a || !nav.contains(a)) return;
-    var href = a.getAttribute('href') || '';
-    if (!/^https?:\/\//i.test(href)) return;   // 交回原行为（教程占位）
-    e.preventDefault();
-    var label = a.getAttribute('data-label') || a.textContent.trim() || '该入口';
-    openJump(href, label);
-  });
+  // 导航卡内真实 http(s) 链接不再弹确认浮层，统一交给全局点击委托：
+  // 弹出「正在跳转淘宝」提示 + 官方 tbopen 深链直达（教程占位 javascript:void(0) 交回原行为）
+  void openJump; void closeJump;
 
   // 不再用 JS 拦截跳转：#jumpGo 是真实 <a>，点击走默认行为
   // ——iOS 仅认用户直接点击 <a href> 才唤起淘宝 App（Universal Link），JS location.href 无效
