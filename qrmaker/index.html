@@ -3035,17 +3035,28 @@ else initAliCopy();
   function ua(){ return navigator.userAgent||""; }
   function isMobile(){ return /Android|iPhone|iPad|iPod|Mobile|HarmonyOS|OpenHarmony|ArkWeb|Harmony|HUAWEI|HONOR/i.test(ua()); }
   function isHarmony(){ return /HarmonyOS|OpenHarmony|ArkWeb|Harmony/i.test(ua()); }
+  function isIosOrHarmony(){
+    var u=ua();
+    return /iPad|iPhone|iPod/.test(u)
+      || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1)
+      || /HarmonyOS|OpenHarmony|ArkWeb|Harmony/i.test(u);
+  }
+  // 三端统一唤端：iOS / 鸿蒙用淘宝官方 tbopen 深链唤起 App 并直达；安卓 / 桌面保留 https（App Links）
+  // 微信内置浏览器屏蔽一切 scheme，退回 https 让微信打开 H5 落地页
   function toAppUrl(raw){
     var v=String(raw||"").trim(); if(!v) return "";
     if(v.indexOf("taobao://")===0 || v.indexOf("tmall://")===0) return v;
     if(v.indexOf("http://")!==0 && v.indexOf("https://")!==0) return v;
+    if(/MicroMessenger/i.test(ua())) return v;
+    if(!isIosOrHarmony()) return v;
     try{
       var u=new URL(v), h=u.hostname.toLowerCase();
       var ok = h==="taobao.com"||h.slice(-11)===".taobao.com"||h==="tmall.com"||h.slice(-10)===".tmall.com"||h==="tb.cn"||h.slice(-6)===".tb.cn";
       return ok ? ("taobao://m.taobao.com/tbopen/index.html?h5Url="+encodeURIComponent(v)) : v;
     }catch(e){ return v; }
   }
-  // 用真实 href，桌面端走浏览器原生跳转（可新标签打开、可复制链接），手机端才转淘宝深链
+  // 真实 <a href> 由用户点击触发（iOS 仅认用户直接点击 <a href> 才唤起 App），
+  // 不再用 window.location.href 拦截 + 定时回退（会打断唤起）；桌面/安卓开新标签
   function applyNav(a, raw){
     var origin=String(raw||"").trim();
     if(!origin){
@@ -3053,24 +3064,9 @@ else initAliCopy();
       a.addEventListener("click",function(e){ e.preventDefault(); toast("该入口尚未配置链接，可在管理后台填写"); });
       return;
     }
-    a.href=origin; a.target="_blank"; a.rel="noopener noreferrer";
-    a.addEventListener("click",function(e){
-      if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0) return;
-      if(/MicroMessenger/i.test(ua())){
-        e.preventDefault(); toast("微信内请点右上角用浏览器打开"); return;
-      }
-      if(isMobile()){
-        e.preventDefault();
-        // 鸿蒙系统对 taobao:// 自定义 scheme 支持不佳，直接用 H5 链接（已装淘宝时经 App Link 拉起）
-        if(isHarmony() || toAppUrl(origin)===origin){ window.location.href=origin; return; }
-        // 其他移动端：优先深链拉起淘宝；若深链未能拉起（页面仍在前台），回退到 H5 链接
-        var started=Date.now();
-        window.location.href=toAppUrl(origin);
-        setTimeout(function(){
-          if(Date.now()-started<2500 && !document.hidden){ window.location.href=origin; }
-        },1200);
-      }
-    });
+    var dst=toAppUrl(origin);
+    a.href=dst; a.rel="noopener noreferrer";
+    if(dst===origin){ a.target="_blank"; } else { a.removeAttribute("target"); }
   }
 
   /* ===== 前台渲染 ===== */
