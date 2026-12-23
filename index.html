@@ -271,20 +271,17 @@
 
 </style>
 <script>
-/* 三端统一唤端：iOS / 鸿蒙用淘宝官方 tbopen 深链（taobao://m.taobao.com/tbopen/index.html?h5Url=<原链接>）
-   唤起 App 并直达对应页；安卓 / 桌面保留原始 https（App Links 直达，未装 App 降级网页）。
-   - 仅对淘宝系域名封装，支付宝等其它域名原样返回
-   - 微信内置浏览器屏蔽一切 scheme，退回原始 https 让微信打开 H5 落地页（避免点了没反应）
-   - 全部走真实 <a href> 由用户点击触发，故 iOS 可正常唤起 */
-window.__tbHref = function(url){
+/* 三端统一唤端（https 优先 + 官方 tbopen 深链兜底）：
+   - 真实 <a href> 一律保留原始 https：桌面可新标签打开/复制链接，微信内打开 H5 落地页，
+     安卓 App Links / iOS Universal Links / 鸿蒙 App Linking 优先唤起 App 并直达，
+     任何机型点击至少有 https 响应（不会出现点了完全没反应）。
+   - 移动端点击时先走 https 通用链接唤起；若约 1.2s 后页面仍在前台（https 未能唤起 App），
+     兜底用淘宝官方 tbopen 深链 taobao://m.taobao.com/tbopen/index.html?h5Url=<原链接> 再唤起一次。
+   - 仅对淘宝系域名封装深链，支付宝等其它域名原样返回；微信内 scheme 被屏蔽，只走 https。 */
+window.__tbHref = function(url){ return String(url || '').trim(); };
+window.__tbDeep = function(url){
   var u = String(url || '').trim();
-  if (!/^https?:\/\//i.test(u)) return u;   // 已是 scheme / javascript:void(0) 等，原样返回
-  var ua = navigator.userAgent || '';
-  if (/MicroMessenger/i.test(ua)) return u; // 微信内 scheme 被屏蔽，退回 https
-  var ios = /iPad|iPhone|iPod/.test(ua)
-    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  var harmony = /HarmonyOS|OpenHarmony|ArkWeb|Ark\//i.test(ua);
-  if (!ios && !harmony) return u;           // 安卓 / 桌面：保留 https App Links
+  if (!/^https?:\/\//i.test(u)) return u;
   try {
     var h = new URL(u).hostname.toLowerCase();
     var ok = h === 'taobao.com' || h.slice(-11) === '.taobao.com'
@@ -294,6 +291,33 @@ window.__tbHref = function(url){
   } catch (e) {}
   return 'taobao://m.taobao.com/tbopen/index.html?h5Url=' + encodeURIComponent(u);
 };
+/* 唤起执行体：先 https 优先，未唤起则官方深链兜底（可被测试 stub） */
+window.__tbLaunch = function(origin){
+  var started = Date.now();
+  try { window.location.href = origin; } catch (e) {}
+  setTimeout(function(){
+    if (Date.now() - started < 2500 && !document.hidden) {
+      var deep = window.__tbDeep(origin);
+      if (deep !== origin) { try { window.location.href = deep; } catch (e) {} }
+    }
+  }, 1200);
+};
+/* 全局点击委托：移动端非微信的淘宝系 https 入口，走「https 优先 + 官方深链兜底」 */
+document.addEventListener('click', function(e){
+  var a = e.target && e.target.closest && e.target.closest('a[href^="https://"]');
+  if (!a) return;
+  if (a.closest('#ttNavCards')) return;     // 导航卡走浮层确认流程，不在此直接跳转
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+  var ua = navigator.userAgent || '';
+  if (/MicroMessenger/i.test(ua)) return;    // 微信内 scheme 被屏蔽，走原生 https 打开 H5
+  var mobile = /Android|iPhone|iPad|iPod|Mobile|HarmonyOS|OpenHarmony|ArkWeb|Harmony|HUAWEI|HONOR/i.test(ua)
+    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (!mobile) return;                       // 桌面：走原生 https（可新标签/复制）
+  var origin = a.getAttribute('href');
+  if (window.__tbDeep(origin) === origin) return;  // 非淘宝系（支付宝等）原样跳转
+  e.preventDefault();
+  window.__tbLaunch(origin);
+});
 </script>
 </head>
 <body>
