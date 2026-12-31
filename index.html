@@ -123,6 +123,7 @@
   .top3-grid .new10-btn, .top3-grid .d12-ali-btn, .top3-grid .ali-btn { font-size:13px; letter-spacing:0; padding:12px 3px; line-height:1.3; }
   .top3-grid .new10-sub, .top3-grid .ali-sub { font-size:9px; line-height:1.3; }
   .top3-grid .live-replay-btn { margin-top:8px; background:#1a1a1a; border-color:#1a1a1a; }
+  .top3-grid .one-yuan-btn { margin-top:8px; }
   /* 顶部三卡（自封袋10万10次可过点淘 / new 最新10万入口 / 23号新10万）并排 */
   .top2-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:16px; }
   .top2-grid > div { margin-bottom:0; padding:10px 5px; display:flex; flex-direction:column; }
@@ -354,9 +355,9 @@ document.addEventListener('click', function(e){
   <div class="top3-grid">
   <!-- 支付宝红包：点击复制口令→支付宝打开，写「大水5元左右」 -->
   <div class="card d12-card" id="d12Card">
-    <div class="label qr-label">支付宝红包 · 点击领取<span class="d12-amount">大水5元左右</span></div>
     <div class="d12-btnwrap">
       <button class="btn d12-ali-btn" id="aliBtn" type="button">支付宝红包<span class="ali-sub">点击复制口令 · 支付宝打开</span></button>
+      <a class="new10-btn one-yuan-btn" id="oneYuanBtn" href="javascript:void(0)">一元抵扣<span class="new10-sub">点击直达淘宝</span></a>
     </div>
   </div>
 
@@ -4176,6 +4177,10 @@ window.TBParse = (function(){
   var LIVE_REPLAY_URL = 'https://m.tb.cn/h.QY7HIBd?tk=XIuC6HMggSY';
   var liveReplayBtn = document.getElementById('liveReplayBtn');
   if (liveReplayBtn) liveReplayBtn.setAttribute('href', window.__tbHref(LIVE_REPLAY_URL));
+  // 一元抵扣：点击直达淘宝（三端统一 __tbHref）
+  var ONE_YUAN_URL = 'https://s.click.taobao.com/9EFCWPg';
+  var oneYuanBtn = document.getElementById('oneYuanBtn');
+  if (oneYuanBtn) oneYuanBtn.setAttribute('href', window.__tbHref(ONE_YUAN_URL));
 
   // new 最新10万入口：点击直达淘宝（三端统一 __tbHref）
   var NEW10_LATEST_URL = 'https://ku.m.taobao.com/paipaile/result.html?disableNav=YES&keyword=&status_bar_transparent=true&hdSecurity=1&k_use_porder=1&prismTrace=89560&hd_from_id=100120&deliveryId=89560&sceneId=7980';
