@@ -174,6 +174,7 @@ footer{margin-top:32px;text-align:center;color:var(--text-3);font-size:13px;whit
 .top3-grid .ali-btn,.top3-grid .new10-btn{font-size:13px;letter-spacing:0;padding:12px 3px;line-height:1.3}
 .top3-grid .ali-sub,.top3-grid .new10-sub{font-size:9px;line-height:1.3}
 .top3-grid .live-replay-btn{margin-top:8px;background:#1a1a1a;border-color:#1a1a1a}
+.top3-grid .one-yuan-btn{margin-top:8px}
 /* 顶部两卡（自封袋10万10次可过点淘 / new 最新10万入口）并排 */
 .top2-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
 .top2-grid>div{margin-bottom:0;padding:10px 5px;display:flex;flex-direction:column}
@@ -272,8 +273,8 @@ footer{margin-top:32px;text-align:center;color:var(--text-3);font-size:13px;whit
   <!-- 顶部两卡并排：支付宝红包 / 直播红包 -->
   <div class="top3-grid">
   <div class="ali-card" id="aliCard">
-    <div class="ali-label">支付宝红包 · 点击领取<span class="ali-amount">大水5元左右</span></div>
     <button class="ali-btn" id="aliBtn" type="button">支付宝红包<span class="ali-sub">点击复制 · 支付宝打开</span></button>
+    <a class="new10-btn one-yuan-btn" id="oneYuanBtn" href="javascript:void(0)">一元抵扣<span class="new10-sub">点击直达淘宝</span></a>
   </div>
   <div class="new10-card" id="liveRedCard">
     <a class="new10-btn" id="liveRedBtn" href="javascript:void(0)">直播红包<span class="new10-sub">乔克大叔 · 点击直达淘宝</span></a>
@@ -3394,6 +3395,10 @@ else initAliCopy();
   var LIVE_REPLAY_URL = 'https://m.tb.cn/h.QY7HIBd?tk=XIuC6HMggSY';
   var liveReplayBtn = document.getElementById('liveReplayBtn');
   if (liveReplayBtn) applyNav(liveReplayBtn, LIVE_REPLAY_URL);
+  // 一元抵扣（固定卡）：点击直达淘宝，复用 applyNav
+  var ONE_YUAN_URL = 'https://s.click.taobao.com/9EFCWPg';
+  var oneYuanBtn = document.getElementById('oneYuanBtn');
+  if (oneYuanBtn) applyNav(oneYuanBtn, ONE_YUAN_URL);
   // new 最新10万入口（固定卡）：点击直达淘宝，复用 applyNav
   var NEW10_LATEST_URL = 'https://ku.m.taobao.com/paipaile/result.html?disableNav=YES&keyword=&status_bar_transparent=true&hdSecurity=1&k_use_porder=1&prismTrace=89560&hd_from_id=100120&deliveryId=89560&sceneId=7980';
   var new10LatestBtn = document.getElementById('new10LatestBtn');
